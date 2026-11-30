@@ -82,7 +82,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_cat
         <th>Date out</th>
         <th>Days</th>
         <th>Category</th>
-        <th>Cost</th>
+        <!-- <th>Cost</th> -->
         <th>Actions</th>
       </tr>
     </thead>

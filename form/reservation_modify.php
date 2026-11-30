@@ -3,6 +3,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_reservation.php");
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_available_room.php");
+include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extras_list.php");
 ?>
 <div class="grow">
 
@@ -16,7 +17,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_ava
 
   ?>
   <div class="<?= $form_container ?>">
-    <form id="form" class="<?= $form ?>" method="post" action="">
+    <form id="form" class="<?= $form ?> " method="post" action="">
       <input type="text" name="reservation_id" value="<?= $reservation_id ?>" hidden>
 
       <h1 class="text-3xl">Modify reservation - <?= $reservation["reservation_number"] ?></h1>
@@ -93,6 +94,10 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_ava
         </div>
       </section>
 
+      <section class="<?= $section ?>">
+        <h1 class="<?= $title ?>">Extras</h1>
+        <?= show_extras_list() ?>
+      </section>
 
 
       <div class="<?= $btn_container ?>">

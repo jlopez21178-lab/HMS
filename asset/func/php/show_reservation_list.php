@@ -31,7 +31,7 @@
      <td><?= $res["date_out"] ?></td>
      <td><?= $days ?></td>
      <td><?= $res["cat_code_given"] . " / " . $res["cat_code_charged"] ?></td>
-     <td></td>
+     <!-- <td></td> -->
      <td>
        <div class="flex text-center align-center <?= $action_button ?>">
          <details class="[&>a]:block open:[&>a]:border-t-1 open:[&>a]:border-purple-500/90">

@@ -22,6 +22,13 @@ if ($date_inserted) {
   $param[] = $_SESSION["user_workeplace"];
 }
 
+if (isset($category)) {
+  $sql .= " AND category_id = ?";
+  $type .= "i";
+  $param[] = $category;
+}
+
+
 $stmt = $conn->prepare($sql);
 
 if (!empty($param)) $stmt->bind_param($type, ...$param);
