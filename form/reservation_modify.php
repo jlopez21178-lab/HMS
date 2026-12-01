@@ -17,8 +17,10 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
 
   ?>
   <div class="<?= $form_container ?>">
-    <form id="form" class="<?= $form ?> " method="post" action="">
+    <form id="form" class="<?= $form ?> " method="post" action="" enctype="multipart/form-data">
       <input type="text" name="reservation_id" value="<?= $reservation_id ?>" hidden>
+      <input type="checkbox" id="reservationModified" name="reservation_modified[]" value="reservation_info" hidden>
+      <input type="checkbox" id="extrasModified" name="reservation_modified[]" value="extras_info" hidden>
 
       <h1 class="text-3xl">Modify reservation - <?= $reservation["reservation_number"] ?></h1>
 
@@ -96,7 +98,20 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
 
       <section class="<?= $section ?>">
         <h1 class="<?= $title ?>">Extras</h1>
-        <?= show_extras_list() ?>
+        <div class="flex">
+          <article id="listArticle">
+            <h2>Extras list:</h2>
+
+            <label>
+              <input id="extrasList" type="checkbox" name="extras_list[]" value="1/35.6">hahujga
+            </label>
+            <!-- <?= show_extras_list() ?> -->
+          </article>
+          <article>
+            <h2>Add extras by json:</h2>
+            <input type="file" id="extrasJson" name="extras_json[]" accept=".json" multiple>
+          </article>
+        </div>
       </section>
 
 
@@ -196,9 +211,22 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
     roomBtn.classList.toggle(roomNotSelected);
   })
 
+  const form = document.getElementById("form");
+
+  const reservationModified = document.getElementById("reservationModified");
+  const extrasModified = document.getElementById("extrasModified");
+  form.addEventListener("change", (e) => {
+    if (e.target.id !== "extrasJson" && e.target.id !== "extrasList") {
+      reservationModified.checked = true;
+    } else {
+      extrasModified.checked = true;
+    }
+  })
+
   function sentForm() {
     roomSelector.disabled = false;
-    document.getElementById("form").submit();
+    customerSearcher.disabled = false;
+    form.submit();
   }
 
   document.getElementById("save").addEventListener("click", sentForm);

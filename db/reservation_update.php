@@ -23,16 +23,49 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error["room_number"] = "Select a room number";
     }
 
+    if (empty($error) && isset($_POST["reservation_modified"])) {
 
-    if (empty($error)) {
-        $stmt = $conn->prepare("UPDATE `004_reservation`
+        $modified = $_POST["reservation_modified"];
+
+        if (isset($modified["reservation_info"])) {
+
+            $stmt = $conn->prepare("UPDATE `004_reservation`
                         SET customer_id = ?, 
                             room_id = ?
                         WHERE reservation_id = ?");
 
-        $stmt->bind_param("iii", $customer_id, $room_id, $reservation_id);
-        $executed = $stmt->execute();
-        $affected_rows = $stmt->affected_rows; ?>
+            $stmt->bind_param("iii", $customer_id, $room_id, $reservation_id);
+            $executed = $stmt->execute();
+            $affected_rows += $stmt->affected_rows;
+            if (isset($_POST["save_exit"])) move_to($form_path . "/reservation_list.php");
+        }
+
+        if (isset($modified["extras_info"])) {
+            $json_added = isset($_FILES["extras_json"]);
+            $extra_added = isset($_POST["extras_list"]);
+            $data = [];
+            $type = [];
+
+            $stmt = $conn->prepare("INSERT INTO `004_reservation_extra`(reservation_id, service_id, service_info) VALUES (?,?,?)");
+            if ($json_added) {
+                $json = json_decode($_FILES["extras_json"]);
+            }
+
+            if ($extra_added) {
+                foreach ($_POST["extras_list"] as $extra) {
+                    $data[] = [$reservation_id, $extra];
+                }
+                // TODO explode(delimiter, value)
+            }
+
+            for ($i = 0; $i < count($data); $i++) {
+                $stmt->bind_param($type[$i], ...$data[$i]);
+                // si ya se executo correctamente una vez se guarda el true para que muestre que se ha ejecutado correctamente. no quedara sobreescrito si devuelve false
+                $executed = $executed || $stmt->execute();
+                $affected_rows += $stmt->affected_rows;
+            }
+        }
+?>
 
         <div class="<?= $execute_container ?>">
             <?php if ($executed && $affected_rows > 0) { ?>
@@ -46,6 +79,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <?php } ?>
         </div>
 <?php
-        if (isset($_POST["save_exit"])) move_to($form_path . "/reservation_list.php");
     }
 }
