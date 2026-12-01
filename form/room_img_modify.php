@@ -1,8 +1,9 @@
 <?php
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
+include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/room_img_set.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_hotel.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
-include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/room_img_add.php");
+
 ?>
 
 <div class="<?= $form_container ?> grow">
@@ -14,10 +15,10 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/room_img_add.php");
           <p>Hotel:</p>
           <select name="hotel_id">
             <option value="-1">Select hotel</option>
-            <?= displayHotelList($hotel) ?>
+            <?= show_hotel_list($hotel) ?>
           </select>
         </label>
-        <p class="<?= $error_text ?>"><?= $error["hotel_id"] ?></p>
+        <?php if (isset($error["hotel_id"])) { ?><p class="<?= $error_text ?>"><?= $error["hotel_id"] ?></p> <?php } ?>
       </section>
 
       <section class="<?= $section ?>">
@@ -28,16 +29,17 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/room_img_add.php");
             <?= display_category_list() ?>
           </select>
         </label>
-        <p class="<?= $error_text ?>"><?= $error["category_id"] ?></p>
+        <?php if (isset($error["category_id"])) { ?><p class="<?= $error_text ?>"><?= $error["category_id"] ?></p> <?php } ?>
 
       </section>
       <section class="<?= $section ?>">
         <label class="<?= $btn ?> bg-purple-400/20">
-          <p>Select image to upload... <?= $category_img["name"] ?? "" ?></p>
+          <p>Select image to upload... </p>
           <!-- TODO que se puede ver el nombre del fichero, eliminarlo... -->
           <input type="file" style="display: none;" name="category_img" accept="image/*">
         </label>
       </section>
+      <?php if (isset($error["image"])) { ?><p class="<?= $error_text ?>"><?= $error["image"] ?></p> <?php } ?>
     </article>
 
     <input type="submit" value="Upload image" class="<?= $btn_accept ?> mt-10">

@@ -43,31 +43,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (isset($modified["extras_info"])) {
             $json_added = isset($_FILES["extras_json"]);
             $extra_added = isset($_POST["extras_list"]);
+
             $data = [];
             $type = [];
 
             $stmt = $conn->prepare("INSERT INTO `004_reservation_extra`(reservation_id, service_id, service_info) VALUES (?,?,?)");
             if ($json_added) {
-                $json = json_decode($_FILES["extras_json"]);
+                // $json = json_decode($_FILES["extras_json"]);
             }
 
             if ($extra_added) {
-                foreach ($_POST["extras_list"] as $extra) {
-                    $data[] = [$reservation_id, $extra];
+                foreach ($_POST["extras_list"] as $service => $info) {
+                    [$service_id, $cost] = explode("/", $info);
+                    print_r(json_encode([$service => $cost]));
+                    $data[] = [$reservation_id, $service_id, json_encode('{$service: $cost}')];
                 }
-                // TODO explode(delimiter, value)
             }
 
-            for ($i = 0; $i < count($data); $i++) {
-                $stmt->bind_param($type[$i], ...$data[$i]);
-                // si ya se executo correctamente una vez se guarda el true para que muestre que se ha ejecutado correctamente. no quedara sobreescrito si devuelve false
-                $executed = $executed || $stmt->execute();
-                $affected_rows += $stmt->affected_rows;
-            }
+            // for ($i = 0; $i < count($data); $i++) {
+            //     $stmt->bind_param($type[$i], ...$data[$i]);
+            //     // si ya se executo correctamente una vez se guarda el true para que muestre que se ha ejecutado correctamente. no quedara sobreescrito si devuelve false
+            //     $executed = $executed || $stmt->execute();
+            //     $affected_rows += $stmt->affected_rows;
+            // }
         }
 ?>
 
-        <div class="<?= $execute_container ?>">
+        <!-- <div class="<?= $execute_container ?>">
             <?php if ($executed && $affected_rows > 0) { ?>
                 <div class="<?= $execute_correct ?>">
                     <p>Reservation has been succesfully updated</p>
@@ -77,7 +79,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <p>An error occured and the reservation has not been updated</p>
                 </div>
             <?php } ?>
-        </div>
+        </div> -->
 <?php
     }
 }

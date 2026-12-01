@@ -21,7 +21,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_cat
         <p>Hotel:</p>
         <select name="hotel_id" id="city" class="grow" required>
           <option>Select a hotel</option>
-          <?= displayHotelList($hotel); ?>
+          <?= show_hotel_list($hotel); ?>
         </select>
       </label>
     </section>

@@ -22,7 +22,7 @@ $initial_date->modify("+4 days");
       <p>Hotel:</p>
       <select name="hotel_id" class="[&>option]:bg-black">
         <option value="-1">Select hotel or view all hotels</option>
-        <?= displayHotelList($hotel) ?>
+        <?= show_hotel_list($hotel) ?>
       </select>
     </label>
     <input type="submit" value="Reservar" class="<?= $cus_action_button ?>">
