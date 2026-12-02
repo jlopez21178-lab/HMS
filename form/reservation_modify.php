@@ -19,8 +19,8 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
   <div class="<?= $form_container ?>">
     <form id="form" class="<?= $form ?> " method="post" action="" enctype="multipart/form-data">
       <input type="text" name="reservation_id" value="<?= $reservation_id ?>" hidden>
-      <input type="checkbox" id="reservationModified" name="reservation_modified[reservation_info]"  hidden>
-      <input type="checkbox" id="extrasModified" name="reservation_modified[extras_info]"  hidden>
+      <input type="checkbox" id="reservationModified" name="reservation_modified[reservation_info]" hidden>
+      <input type="checkbox" id="extrasModified" name="reservation_modified[extras_info]" hidden>
 
       <h1 class="text-3xl">Modify reservation - <?= $reservation["reservation_number"] ?></h1>
 
@@ -103,13 +103,13 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
             <h2>Extras list:</h2>
 
             <label>
-              <input id="extrasList" type="checkbox" name="extras_list[hahukga]" value="1/35.6">hahujga
+              <input id="extrasList" type="checkbox" name="extras_list[exemple]" value="1/35.6">exemple
             </label>
             <!-- <?= show_extras_list() ?> -->
           </article>
           <article>
             <h2>Add extras by json:</h2>
-            <input type="file" id="extrasJson" name="extras_json[]" accept=".json" multiple>
+            <input type="file" id="extrasJson" name="extras_json" accept=".json">
           </article>
         </div>
       </section>

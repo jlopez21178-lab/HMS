@@ -25,8 +25,11 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aurelia Grand Hotel</title>
   <link rel="icon" href="/student004/hotel/asset/img/aurelia-grand-hotel-logo.svg" type="image/png" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
 </head>
 
 <body class="bg-purple-100 flex flex-col min-h-screen">

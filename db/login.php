@@ -26,7 +26,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   } else {
     // TODO desanidar tanto if-else
 
-
     // Preparar consulta para customer
     $stmt = $conn->prepare("SELECT * 
                         FROM `004_customer` AS cus 
@@ -42,8 +41,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $user = $stmt->get_result()->fetch_assoc();
 
     if ($user) {
-      $_SESSION["user_role"] = "customer";
       $_SESSION["user_id"] = $user["customer_id"];
+      $_SESSION["user_role"] = "customer";
+      $_SESSION["user_role_level"] = 1;
       addUserLog();
       move_to("/student004/hotel/index.php");
     } else {
@@ -65,8 +65,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $worker = $stmt->get_result()->fetch_assoc();
 
       if ($worker) {
-        $_SESSION["user_role"] = $worker["role_name"];
         $_SESSION["user_id"] = $worker["worker_id"];
+        $_SESSION["user_role"] = $worker["role_name"];
         $_SESSION["user_workplace"] = $worker["works_at"];
         $_SESSION["user_role_level"] = $worker["role_level"];
         addUserLog(true);

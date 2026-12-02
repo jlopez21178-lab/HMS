@@ -14,6 +14,7 @@ DROP TABLE IF EXISTS `004_reservation`;
 DROP TABLE IF EXISTS `004_category_characteristic`;
 DROP TABLE IF EXISTS `004_characteristic`;
 DROP TABLE IF EXISTS `004_room`;
+DROP TABLE IF EXISTS `004_role`;
 DROP TABLE IF EXISTS `004_category`;
 DROP TABLE IF EXISTS `004_address`;
 DROP TABLE IF EXISTS `004_worker`;
@@ -30,30 +31,26 @@ function get_connection(): mysqli
 
   $conn = mysqli_init();
 
-  // flags necesarias para el buen funcionamiento de la conexion
-  $flags = MYSQLI_CLIENT_FOUND_ROWS; //  devuelve el numero de filas que coinciden en vez de las filas afectadas en el UPDATE 
 
   if ($localhost) {
-    $conn->real_connect(
-      "localhost",
-      "root",
-      "",
-      "hms",
-      3307,
-      null,
-      $flags
-    );
+    $hostname = "localhost";
+    $username = "root";
+    $password  = "";
+    $database = "hms";
+    $port = 3307;
   } else {
-    $conn->real_connect(
-      "remotehost.es",
-      "dwesuser1234",
-      "DWES20261014ftp33!",
-      "dweshoteldb",
-      null,
-      null,
-      $flags
-    );
+    $hostname = "remotehost.es";
+    $username = "dwesuser1234";
+    $password = "DWES20261014ftp33!";
+    $database = "dweshoteldb";
+    $port = null;
   }
+
+  // flags necesarias para el buen funcionamiento de la conexion
+  $flags = MYSQLI_CLIENT_FOUND_ROWS; //  devuelve el numero de filas que coinciden en vez de las filas afectadas en el UPDATE 
+  $socket = null;
+
+  $conn->real_connect($hostname, $username, $password, $database, $port, $socket, $flags);
 
   $conn->set_charset("utf8mb4");
 

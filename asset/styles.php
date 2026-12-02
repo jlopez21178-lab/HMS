@@ -68,6 +68,11 @@ $menu = "bg-purple-50 flex flex-col p-5 w-auto sticky top-[100px] h-[calc(100vh-
     background-size: cover;
     background-repeat: no-repeat;
   }
+
+
+  @utility side-menu {
+    @apply bg-purple-50 flex flex-col p-5 w-auto sticky top-[100px] h-[calc(100vh-100px)] overflow-y-auto min-w-max [&>details]:mb-3 [&>*>a]:block;
+  }
 </style>
 
 <!-- JS -->
