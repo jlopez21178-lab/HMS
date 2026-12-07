@@ -2,6 +2,8 @@
 session_start();
 // iniciar el rol del usuario a guest si no esta inciado
 if (!isset($_SESSION["user_role"])) $_SESSION["user_role"] = "guest";
+if (!isset($_SESSION["user_role_level"])) $_SESSION["user_role_level"] = 0;
+require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/role_check.php");
 
 $lenguages = ["ES", "CAT", "EN", "DE"];
 
@@ -22,9 +24,18 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aurelia Grand Hotel</title>
+<<<<<<< HEAD
   <link rel="icon" href="/student004/hotel/asset/img/aurelia-grand-hotel-logo.svg" type="image/svg" />
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">
   </script>
+=======
+  <link rel="icon" href="/student004/hotel/asset/img/aurelia-grand-hotel-logo.svg" type="image/png" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+>>>>>>> 941ea0fd7b91bf549bb0bfe0743b2dabfcb7109d
 </head>
 
 <body class="bg-purple-100 flex flex-col min-h-screen">

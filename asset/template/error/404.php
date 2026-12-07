@@ -1,13 +1,18 @@
 <?php
 http_response_code(404);
-
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
 ?>
 
-<div class="flex flex-col justify-center grow h-screen w-screen items-center bg-purple-100">
-  <div class="flex  justify-center items-center p-5">
-    <p>Upss... The page is currently under construction, come back later</p>
-    <i class="ph ph-spinner animate-spin "></i>
+<div class="flex items-center grow justify-center">
+  <div class="flex flex-col gap-5">
+    <div class="flex items-center gap-2">
+      Upss... The page is currently under construction, come back later
+      <i class="ph ph-spinner animate-spin"></i>
+    </div>
+    <button id="cancel-btn" class="<?= $cus_action_button ?> self-center bg-purple-500 ">Go back to home page</button>
   </div>
-  <a href="<?= $homePath ?>" class="p-5 bg-purple-900/30 rounded-lg hover:bg-purple-900/40">Go back to home</a>
 </div>
+
+<script>
+  cancelBtn(document.getElementById("cancel-btn"));
+</script>

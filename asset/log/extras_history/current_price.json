@@ -1,0 +1,19 @@
+{
+  "spa": {
+    "iva": 14,
+    "massage 1 hour": 69.9,
+    "couple massage": 100.99,
+    "manicure": 23.5
+  },
+  "kayak": {
+    "night excursion": 79.99,
+    "day excursion": 57.08,
+    "1 hour": 14.99,
+    "2 hour": 26.99
+  },
+  "surf": {
+    "iva": 18,
+    "1 hour": 16.99,
+    "teaching_2_hour": 49.99
+  }
+}
