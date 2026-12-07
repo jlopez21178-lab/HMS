@@ -47,21 +47,20 @@ $expire_date = $_POST["id_expire_date"] ?? "";
   // coger el formulario
   const form = document.getElementById("form");
 
-  // Coje la search bar, la separa en clave - valor, la transforma en un objeto estandar de js
-  const values = Object.fromEntries(new URLSearchParams(window.location.search));
+  // // Coje la search bar, la separa en clave - valor, la transforma en un objeto estandar de js
+  // const values = Object.fromEntries(new URLSearchParams(window.location.search));
 
-  // modificar los valores del formulario con los datos del cliente
-  for (let i = 0; i < form.length - 2; i++) {
-    form[i].value = values[form[i].name];
-  }
+  // // modificar los valores del formulario con los datos del cliente
+  // for (let i = 0; i < form.length - 2; i++) {
+  //   form[i].value = values[form[i].name];
+  // }
 
   cancelBtn(document.getElementById("cancelBtn"));
 
   // Boton para aceptar los canvios
   const acceptBtn = document.getElementById("acceptBtn");
+
   acceptBtn.textContent = "Save and update";
   acceptBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    window.location.href = "/student004/hotel/db/customer_update.php?customer_id=<?= $_GET["customer_id"] ?> &" + (new URLSearchParams(new FormData(form))).toString();
-  })
+})
 </script>
