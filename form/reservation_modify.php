@@ -101,11 +101,23 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
         <div class="flex">
           <article id="listArticle">
             <h2>Extras list:</h2>
-
             <label>
-              <input id="extrasList" type="checkbox" name="extras_list[exemple]" value="1/35.6">exemple
+              <input id="extrasList" type="checkbox" name="extras_list[0][service]" value="bar/breakfast_included">
+              <p>
+                Breakfast included
+              </p>
+              <input type="number" name="extras_list[0][quantity]" value="1">
+              <input type="number" name="extras_list[0][price]" value="39.9">
             </label>
-            <!-- <?= show_extras_list() ?> -->
+            <label>
+              <input id="extrasList" type="checkbox" name="extras_list[1][service]" value="bar/dinner_included">
+              <p>
+                Dinner included
+              </p>
+              <input type="number" name="extras_list[1][quantity]" value="1">
+              <input type="number" name="extras_list[1][price]" value="69.9">
+            </label>
+            <!-- <?php show_extras_list(); ?> -->
           </article>
           <article>
             <h2>Add extras by json:</h2>

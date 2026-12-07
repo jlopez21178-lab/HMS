@@ -20,6 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $quality = 75;
     print_r($img);
 
+
     switch ($img["type"]) {
       case "image/jpeg":
         $image = imagecreatefromjpeg($img_origin);
