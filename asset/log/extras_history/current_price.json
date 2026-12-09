@@ -1,24 +1,28 @@
 {
+  "room": {
+    "superior_category": 10,
+    "room_service": 5
+  },
   "spa": {
     "iva": 14,
-    "massage 1 hour": 69.9,
-    "couple massage": 100.99,
+    "massage_1_hour": 69.9,
+    "couple_massage": 100.99,
     "manicure": 23.5
   },
   "kayak": {
-    "night excursion": 79.99,
-    "day excursion": 57.08,
-    "1 hour": 14.99,
-    "2 hour": 26.99
+    "night_excursion": 79.99,
+    "day_excursion": 57.08,
+    "1_hour": 14.99,
+    "2_hour": 26.99
   },
   "surf": {
     "iva": 18,
-    "1 hour": 16.99,
-    "teaching 2 hour": 49.99
+    "1_hour": 16.99,
+    "teaching_2_hour": 49.99
   },
-  "bar":{
-    "iva":21,
-    "breakfast included": 39.99,
-    "dinner included": 69.99
+  "bar": {
+    "iva": 21,
+    "breakfast_included": 39.99,
+    "dinner_included": 69.99
   }
 }

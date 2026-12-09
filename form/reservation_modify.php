@@ -14,7 +14,8 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
   /** @var array $error */
   /** @var array $room_id */
 
-
+  $days = new DateTime($reservation["date_in"]);
+  $days = $days->diff(new DateTime($reservation["date_out"]))->d;
   ?>
   <div class="<?= $form_container ?>">
     <form id="form" class="<?= $form ?> " method="post" action="" enctype="multipart/form-data">
@@ -98,23 +99,22 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
 
       <section class="<?= $section ?>">
         <h1 class="<?= $title ?>">Extras</h1>
-        <div class="flex ">
-          <article id="listArticle" class="h-80 w-200 overflow-auto">
+        <div class="flex flex-col lg:flex-row ">
+          <article id="listArticle" class="h-80 w-full overflow-auto">
             <h2>Extras list:</h2>
-
             <div class="grid grid-cols-[50%_25%_25%]">
               <h3><b>Service</b></h3>
               <h3><b>Quantity</b></h3>
-              <h3><b>Price</b></h3>
+              <h3 class="text-center"><b>Price</b></h3>
             </div>
             <div id="extrasList" class="divide-y-1 divide-purple-400/50">
-              <?php show_extras_list(); ?>
+              <?php show_extras_list($reservation["reservation_id"], $days); ?>
             </div>
           </article>
-          <!-- <article>
+          <article>
             <h2>Add extras by json:</h2>
             <input type="file" id="extrasJson" name="extras_json" accept=".json">
-          </article> -->
+          </article>
         </div>
       </section>
 
@@ -218,8 +218,8 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
   const extrasList = document.getElementById("extrasList").children;
   for (let extra of extrasList) {
     const checkboxExtra = extra.children[0].children[0];
-   
-    if(checkboxExtra.dataset.exists === "true"){
+
+    if (checkboxExtra.dataset.exists === "true") {
       checkboxExtra.checked = true;
       checkboxExtra.disabled = true;
       // desabilitamos la cantidad y el precio para que no se modifiquen
@@ -236,10 +236,11 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
   const reservationModified = document.getElementById("reservationModified");
   const extrasModified = document.getElementById("extrasModified");
   form.addEventListener("change", (e) => {
-    if (e.target.id !== "extrasJson" && e.target.id !== "extrasList") {
-      reservationModified.checked = true;
-    } else {
+    console.log();
+    if (e.target.id === "extrasJson" || e.target.closest(".list-extra")) {
       extrasModified.checked = true;
+    } else {
+      reservationModified.checked = true;
     }
   })
 
