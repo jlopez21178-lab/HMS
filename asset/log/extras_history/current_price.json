@@ -14,6 +14,11 @@
   "surf": {
     "iva": 18,
     "1 hour": 16.99,
-    "teaching_2_hour": 49.99
+    "teaching 2 hour": 49.99
+  },
+  "bar":{
+    "iva":21,
+    "breakfast included": 39.99,
+    "dinner included": 69.99
   }
 }

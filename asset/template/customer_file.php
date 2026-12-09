@@ -76,7 +76,7 @@
       </section>
     </article>
     <div class="<?= $btn_container ?>">
-      <button id="cancelBtn" class="<?= $btn_cancel ?>">Cancel</button>
+      <button id="cancelBtn" type="button" class="<?= $btn_cancel ?>">Cancel</button>
       <button id="acceptBtn" class="<?= $btn_accept ?>"></button>
     </div>
   </form>

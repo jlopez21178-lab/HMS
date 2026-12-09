@@ -10,7 +10,7 @@ if (!isset($_COOKIE["date_in"])) setcookie("date_in", $initial_date->format("Y-m
 
 if ($_COOKIE["date_in"] < $initial_date) $_COOKIE["date_in"] = $initial_date->format("Y-m-d");
 
-if (!isset($_COOKIE["date_out"])) setcookie("date_out", $initial_date->modify("+4 days"), time() + 60 * 60 * 24 * 4, "/");
+if (!isset($_COOKIE["date_out"])) setcookie("date_out", $initial_date->modify("+4 days")->format("Y-m-d"), time() + 60 * 60 * 24 * 4, "/");
 
 if ($_COOKIE["date_out"] < $initial_date) $_COOKIE["date_out"] = $initial_date->modify("+4 days")->format("Y-m-d");
 ?>

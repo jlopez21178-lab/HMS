@@ -98,19 +98,23 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
 
       <section class="<?= $section ?>">
         <h1 class="<?= $title ?>">Extras</h1>
-        <div class="flex">
-          <article id="listArticle">
+        <div class="flex ">
+          <article id="listArticle" class="h-80 w-200 overflow-auto">
             <h2>Extras list:</h2>
 
-            <label>
-              <input id="extrasList" type="checkbox" name="extras_list[exemple]" value="1/35.6">exemple
-            </label>
-            <!-- <?= show_extras_list() ?> -->
+            <div class="grid grid-cols-[50%_25%_25%]">
+              <h3><b>Service</b></h3>
+              <h3><b>Quantity</b></h3>
+              <h3><b>Price</b></h3>
+            </div>
+            <div id="extrasList" class="divide-y-1 divide-purple-400/50">
+              <?php show_extras_list(); ?>
+            </div>
           </article>
-          <article>
+          <!-- <article>
             <h2>Add extras by json:</h2>
             <input type="file" id="extrasJson" name="extras_json" accept=".json">
-          </article>
+          </article> -->
         </div>
       </section>
 
@@ -210,6 +214,22 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
     roomBtn.classList.toggle(roomSelected);
     roomBtn.classList.toggle(roomNotSelected);
   })
+
+  const extrasList = document.getElementById("extrasList").children;
+  for (let extra of extrasList) {
+    const checkboxExtra = extra.children[0].children[0];
+   
+    if(checkboxExtra.dataset.exists === "true"){
+      checkboxExtra.checked = true;
+      checkboxExtra.disabled = true;
+      // desabilitamos la cantidad y el precio para que no se modifiquen
+      extra.children[1].children[0].disabled = true;
+      extra.children[2].children[0].disabled = true;
+
+    }
+  }
+
+
 
   const form = document.getElementById("form");
 

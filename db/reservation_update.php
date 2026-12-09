@@ -38,10 +38,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if (isset($modified["extras_info"])) {
             $file = $_FILES["extras_json"];
-            $json = json_decode(file_get_contents($file["tmp_name"]), true);
+            $list_modified = isset($_POST["extras_list"]);
+            $json_added = !empty($file["tmp_name"]);
 
-            $stmt = $conn->prepare(
-                "UPDATE `004_reservation` AS res 
+            if ($list_modified) {
+                print_r($_POST["extras_list"]);
+            }
+
+            if ($json_added) {
+
+                $json = json_decode(file_get_contents($file["tmp_name"]), true);
+
+                $stmt = $conn->prepare(
+                    "UPDATE `004_reservation` AS res 
                   SET res.extras = JSON_SET(
                         res.extras,
                         ?, COALESCE(JSON_EXTRACT(res.extras, ?),0) + ?, 
@@ -49,27 +58,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             JSON_EXTRACT(res.extras, ?), 
                                 '$', JSON_EXTRACT(?, '$')))
                   WHERE res.reservation_id = ?;"
-            );
+                );
 
-            foreach ($json as $service => $info) {
-                $subtotal_path = "$.$service.subtotal";
-                $new_subtotal = $info["subtotal"];
-                $info_path = "$.$service.info";
+                foreach ($json as $service => $info) {
+                    $subtotal_path = "$.$service.subtotal";
+                    $new_subtotal = $info["subtotal"];
+                    $info_path = "$.$service.info";
 
-                $type = "ssdsssi";
-                $data = [
-                    $subtotal_path,
-                    $subtotal_path,
-                    $new_subtotal,
-                    $info_path,
-                    $info_path,
-                    json_encode($info["info"]),
-                    $reservation_id
-                ];
+                    $type = "ssdsssi";
+                    $data = [
+                        $subtotal_path,
+                        $subtotal_path,
+                        $new_subtotal,
+                        $info_path,
+                        $info_path,
+                        json_encode($info["info"]),
+                        $reservation_id
+                    ];
 
-                $stmt->bind_param($type, ...$data);
-                $executed =  $stmt->execute();
-                $affected_rows = $stmt->affected_rows;
+                    $stmt->bind_param($type, ...$data);
+                    $executed =  $stmt->execute();
+                    $affected_rows = $stmt->affected_rows;
+                }
             }
         }
 ?>

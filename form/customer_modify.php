@@ -19,5 +19,6 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/customer_f
 
   // Boton para aceptar los canvios
   const acceptBtn = document.getElementById("acceptBtn");
+
   acceptBtn.textContent = "Save and update";
 </script>
