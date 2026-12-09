@@ -51,7 +51,6 @@ function get_connection(): mysqli
   $socket = null;
 
   $conn->real_connect($hostname, $username, $password, $database, $port, $socket, $flags);
-
   $conn->set_charset("utf8mb4");
 
   if (!$conn)

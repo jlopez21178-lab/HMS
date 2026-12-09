@@ -32,11 +32,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $error["email"] = "Email form not accepted";
   }
 
-  if ($nationality === -1) {
+  if ($nationality == -1) {
     $error["nationality"] = "Select a nationality from the list";
   }
 
-  if ($document === -1) {
+  if ($document == -1) {
     $error["document"] = "Select a type of document from the list";
   }
 
