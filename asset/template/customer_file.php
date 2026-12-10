@@ -29,6 +29,7 @@
         <label>
           <p>Nationality:</p>
           <select id="nationality" name="nationality">
+            <option value="-1">Select a nationality</option>
             <?= display_countries_list($nationality) ?>
           </select>
         </label>

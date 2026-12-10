@@ -15,7 +15,7 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/ge
           <p>Hotel:</p>
           <select name="hotel_id">
             <option value="-1">Select hotel</option>
-            <?= show_hotel_list($hotel) ?>
+            <?= show_hotel_list(get_hotel()) ?>
           </select>
         </label>
         <?php if (isset($error["hotel_id"])) { ?><p class="<?= $error_text ?>"><?= $error["hotel_id"] ?></p> <?php } ?>

@@ -1,6 +1,7 @@
 <?php
 
-include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_reservation_extras.php");
+include_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_reservation.php");
+
 function show_extras_list(int $reservation_id, int $days)
 {
   $reservation_extras = json_decode(get_reservation_extras($reservation_id)[0]["extras"], true);

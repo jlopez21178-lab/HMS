@@ -1,28 +1,10 @@
 <?php
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_reservation.php");
+require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/invoice.php");
 
 /** @var array $reservation */
 
-$category = $reservation["category_given"];
 
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
-// devuelve un array con un array dentro, cojemos solo el primero que es el unico que importa
-$category = $category[0];
-
-
-$date_in = new DateTime($reservation["date_in"]);
-$date_out = new DateTime($reservation["date_out"]);
-
-$total_days = $date_in->diff($date_out, true)->days;
-
-$iva = 0.21;
-$subtotal["reservation"] = $total_days * $reservation["price_night"] * (1 + $iva);
-
-$total = 0;
-foreach ($subtotal as $sub) {
-  $total += $sub;
-}
 ?>
 
 <div class="grow flex  justify-center mt-10">
@@ -44,13 +26,7 @@ foreach ($subtotal as $sub) {
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td><?= ucfirst($category["category_name"]) ?> room </td>
-          <td><?= $total_days ?> days</td>
-          <td><?= $reservation["price_night"] ?>€/night</td>
-          <td><?= $iva * 100 ?>%</td>
-          <td><?= $subtotal["reservation"] ?>€</td>
-        </tr>
+        <?php $total = display_reservation_invoices($reservation["reservation_id"]); ?>
       </tbody>
       <tfoot class="border-t-1 border-purple-500/30">
         <tr>

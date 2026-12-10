@@ -4,7 +4,6 @@
     "room_service": 5
   },
   "spa": {
-    "iva": 14,
     "massage_1_hour": 69.9,
     "couple_massage": 100.99,
     "manicure": 23.5
@@ -16,12 +15,10 @@
     "2_hour": 26.99
   },
   "surf": {
-    "iva": 18,
     "1_hour": 16.99,
     "teaching_2_hour": 49.99
   },
   "bar": {
-    "iva": 21,
     "breakfast_included": 39.99,
     "dinner_included": 69.99
   }

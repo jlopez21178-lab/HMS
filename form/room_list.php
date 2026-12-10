@@ -1,7 +1,7 @@
 <?php
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
- require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_hotel.php");
- require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
+require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_hotel.php");
+require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
 
 ?>
 
@@ -11,7 +11,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php
       <p>City: </p>
       <select name="hotel_id">
         <option></option>
-        <?php foreach ($hotel as $hot) { ?>
+        <?php foreach (get_hotel() as $hot) { ?>
           <option value="<?= $hot["hotel_id"] ?>" <?= ((isset($_POST["hotel_id"]) && $hot["hotel_id"] == $_POST["hotel_id"]) ? "selected" : "") ?>><?= $hot["city"] ?></option>
         <?php } ?>
       </select>
@@ -21,7 +21,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php
       <!-- TODO poder seleccionar mas de una categoria -->
       <select name="category_id">
         <option></option>
-        <?php foreach ($category as $cat) { ?>
+        <?php foreach (get_category() as $cat) { ?>
           <option value="<?= $cat["category_id"] ?>" <?= ((isset($_POST["category_id"]) && $cat["category_id"] == $_POST["category_id"]) ? "selected" : "") ?>> <?= $cat["category_code"] ?> </option>
         <?php } ?>
       </select>

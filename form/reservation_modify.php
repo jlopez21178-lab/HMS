@@ -13,6 +13,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
   /** @var array $reservation */
   /** @var array $error */
   /** @var array $room_id */
+  $reservation = get_reservation($_GET["reservation_id"])[0];
 
   $days = new DateTime($reservation["date_in"]);
   $days = $days->diff(new DateTime($reservation["date_out"]))->d;
@@ -86,7 +87,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
         <!-- TODO que no muestre el id  del usuario -->
         <label>
           <p>Customer:</p>
-          <input list="customer-list" id="customer-searcher" name="customer_id" value="<?= $customer_id ?>" placeholder="Search customer" class="rounded-lg bg-olive-500/30" disabled>
+          <input list="customer-list" id="customer-searcher" name="customer_id" value="<?= $reservation["customer_id"] ?>" placeholder="Search customer" class="rounded-lg bg-olive-500/30" disabled>
           <button type="button" id="changeCustomerBtn" class="p1 rounded-lg border-1 border-purple-500/40 bg-red-500/50">Change customer</button>
         </label>
         <?php if (isset($error["customer_id"])) { ?> <p class="<?= $error_text ?>"><?= $error["customer_id"] ?></p> <?php } ?>

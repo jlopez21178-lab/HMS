@@ -1,50 +1,57 @@
 <?php
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/db_connect.php");
 
-$conn = get_connection();
 
-$sql = "SELECT * FROM `004_category` WHERE 1 ";
-$type = "";
-$param = [];
+function get_category(int $category = null, array $dates = null)
+{
+  $conn = get_connection();
 
-$date_inserted = isset($_GET["date_in"]) && isset($_GET["date_out"]);
+  $sql = "SELECT * FROM `004_category` WHERE 1 ";
+  $type = "";
+  $param = [];
 
-if ($date_inserted) {
-  $sql .= ' AND category_id NOT IN (SELECT category_given 
+  $date_inserted = isset($dates);
+
+  if ($date_inserted) {
+    $sql .= ' AND category_id NOT IN (SELECT category_given 
 					                          FROM `004_reservation`
                                     WHERE date_in < ? AND date_out > ? AND hotel_id = ?
                                     GROUP BY category_given
                                     HAVING COUNT(*) >= `004_category_count`(category_given))';
 
-  $type = "ssi";
-  $param[] = $_GET["date_out"];
-  $param[] = $_GET["date_in"];
-  $param[] = $_SESSION["user_workeplace"];
-}
+    $type = "ssi";
+    $param[] = $dates["date_out"];
+    $param[] = $dates["date_in"];
+    $param[] = $_SESSION["user_workeplace"];
+  }
 
-if (isset($category)) {
-  $sql .= " AND category_id = ?";
-  $type .= "i";
-  $param[] = $category;
-}
+  if (isset($category)) {
+    $sql .= " AND category_id = ?";
+    $type .= "i";
+    $param[] = $category;
+  }
 
 
-$stmt = $conn->prepare($sql);
+  $stmt = $conn->prepare($sql);
 
-if (!empty($param)) $stmt->bind_param($type, ...$param);
+  if (!empty($param)) $stmt->bind_param($type, ...$param);
 
-$stmt->execute();
-$category = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+  $stmt->execute();
+  $category = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+  $conn->close();
 
-if ($date_inserted) {
-  header("Content-Type: application/json");
-  echo json_encode($category);
+  if ($date_inserted) {
+    header("Content-Type: application/json");
+    return json_encode($category);
+  }
+
+  return $category;
 }
 
 
 function display_category_list(int|string|null $category_selected = null, ?bool $show_price = false)
 {
-  global $category;
+  $category = get_category();
 
   $category_selected = $category_selected ?: ($_POST["category_id"] ?? null);
 
@@ -52,4 +59,3 @@ function display_category_list(int|string|null $category_selected = null, ?bool 
     <option value="<?= $cat["category_id"] ?>" <?= (($category_selected) && ($category_selected == $cat["category_id"])) ? "selected" : "" ?>><?= $cat["category_code"] . ($show_price ? " - " . $cat["price_night"] . "€ / night" : "") ?></option>
 <?php }
 }
-mysqli_close($conn);

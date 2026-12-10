@@ -1,9 +1,5 @@
 <?php
 
-use BcMath\Number;
-
-use function PHPSTORM_META\type;
-
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/db_connect.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/move_to.php");
 /** @var array $reservation */
@@ -54,22 +50,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     init_service($service);
 
                     $json = json_encode(["product" => $product, "quantity" => $quantity, "unit_price" => $price, "date" => date("Y-m-d")]);
-                    print_r($json);
                     $subtotal = $quantity * $price;
 
                     $json_path = "$.$service.info";
                     $subtotal_path = "$.$service.subtotal";
 
-                    echo $json_path . " - " . $subtotal_path; 
+                    echo $json_path . " - " . $subtotal_path;
+                    print_r($json);
+                    echo " - $subtotal";
                     $sql = "UPDATE `004_reservation`
                             SET extras = JSON_SET(extras, 
-                                            ?, JSON_EXTRACT(extras, ?) + ?,
-                                            ?, JSON_ARRAY_APPEND(extras, ?, JSON_EXTRACT(?, '$'))
-                                            )
+                                            ?, JSON_EXTRACT(extras, ?) + ?),
+                                extras = JSON_ARRAY_APPEND(extras, ?, JSON_EXTRACT(?, '$'))
                             WHERE reservation_id = ?;";
 
-                    $type = "ssdsssi";
-                    $data = [$subtotal_path, $subtotal_path, $subtotal, $json_path, $json_path, $json, $reservation_id];
+                    $type = "ssdssi";
+                    $data = [$subtotal_path, $subtotal_path, $subtotal, $json_path, $json, $reservation_id];
+
                     $stmt = $conn->prepare($sql);
                     $stmt->bind_param($type, ...$data);
                     $executed = $stmt->execute();
@@ -101,8 +98,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 function init_service(string $service)
 {
     global $reservation_id;
+
     $conn = get_connection();
     $service_path = "$.$service";
+
     $stmt = $conn->prepare("CALL `004_init_service`(?, ?)");
     $stmt->bind_param("si", $service_path, $reservation_id);
     $stmt->execute();

@@ -1,6 +1,6 @@
 <?php
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
- require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_room.php");
+require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_room.php");
 ?>
 
 <div class="<?= $form_container ?>">
@@ -28,8 +28,8 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php
       <label>
         <p>Category:</p>
         <select name="category_id">
-          <?php  require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
-          foreach ($category as $cat) { ?>
+          <?php require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
+          foreach (get_category() as $cat) { ?>
             <option value="<?= $cat["category_id"] ?>" <?= ($cat["category_code"] == $room["category_code"] ? "selected" : "") ?>><?= $cat["category_code"] ?></option>
           <?php } ?>
         </select>
@@ -38,7 +38,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php
 
     <div id="button-container" class="<?= $btn_container ?>">
       <button type="button" id="cancelBtn" class="<?= $btn_cancel ?>">Cancel</button>
-      <button type="button" id="deleteBtn" class="<?= $btn_delete ?>">Delete</button>
+      <a href="<?= "/student004/hotel/db/room_delete.php?room_id=$_GET[room_id]" ?>" id="deleteBtn" class="<?= $btn_delete ?>">Delete</a>
       <button id="updateBtn" class="<?= $btn_accept ?>">Update</button>
   </form>
 </div>
@@ -46,8 +46,6 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php
 
 <script>
   const deleteBtn = document.getElementById("deleteBtn");
-  const updateBtn = document.getElementById("updateBtn");
-
   cancelBtn(document.getElementById("cancelBtn"));
 
   deleteBtn.addEventListener("click", () => {

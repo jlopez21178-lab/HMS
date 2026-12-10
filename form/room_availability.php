@@ -30,7 +30,7 @@ if ($_COOKIE["date_out"] < $initial_date) $_COOKIE["date_out"] = $initial_date->
       <p>Hotel:</p>
       <select name="hotel_id" class="[&>option]:bg-black">
         <option value="-1">Select hotel or view all hotels</option>
-        <?= show_hotel_list($hotel) ?>
+        <?= show_hotel_list(get_hotel()) ?>
       </select>
     </label>
     <input type="submit" value="Reservar" class="<?= $cus_action_button ?>">

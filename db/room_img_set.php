@@ -3,8 +3,6 @@ $error = [];
 $hotel = $_POST["hotel_id"] ?? -1;
 $category_id = $_POST["category_id"] ?? -1;
 
-echo basename($_SERVER["PHP_SELF"]);
-
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
   if ($hotel == -1) $error["hotel_id"] = "You need to select a hotel";
 

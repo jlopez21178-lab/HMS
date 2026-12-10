@@ -2,6 +2,8 @@
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_customer.php");
 
+$customer = get_customer($_GET["customer_id"])[0];
+
 $full_name = $_POST["full_name"] ?? $customer["full_name"] ?? "";
 $phone = $_POST["phone"] ?? $customer["phone"] ?? "";
 $email = $_POST["email"] ?? $customer["email"] ?? "";
