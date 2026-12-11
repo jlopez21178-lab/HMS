@@ -1,0 +1,10 @@
+site_name: Aurelia Grand Hotel
+nav:
+  - Installation: installation.md
+  - Guide: guide.md
+  - Functions:
+    - PHP: functions.md
+    - Getter: getter.md
+theme:
+  name: readthedocs
+  color_mode: dark
