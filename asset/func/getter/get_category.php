@@ -2,7 +2,7 @@
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/db_connect.php");
 
 
-function get_category(int $category = null, array $dates = null)
+function get_category(int $category_id = null, array $dates = null)
 {
   $conn = get_connection();
 
@@ -25,10 +25,10 @@ function get_category(int $category = null, array $dates = null)
     $param[] = $_SESSION["user_workeplace"];
   }
 
-  if (isset($category)) {
+  if (isset($category_id)) {
     $sql .= " AND category_id = ?";
     $type .= "i";
-    $param[] = $category;
+    $param[] = $category_id;
   }
 
 
@@ -37,25 +37,24 @@ function get_category(int $category = null, array $dates = null)
   if (!empty($param)) $stmt->bind_param($type, ...$param);
 
   $stmt->execute();
-  $category = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+  $category_id = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
   $conn->close();
 
   if ($date_inserted) {
     header("Content-Type: application/json");
-    return json_encode($category);
+    return json_encode($category_id);
   }
 
-  return $category;
+  return $category_id;
 }
 
 
 function display_category_list(int|string|null $category_selected = null, ?bool $show_price = false)
 {
-  $category = get_category();
-
+  $category_id = get_category();
   $category_selected = $category_selected ?: ($_POST["category_id"] ?? null);
 
-  foreach ($category as $cat) { ?>
+  foreach ($category_id as $cat) { ?>
     <option value="<?= $cat["category_id"] ?>" <?= (($category_selected) && ($category_selected == $cat["category_id"])) ? "selected" : "" ?>><?= $cat["category_code"] . ($show_price ? " - " . $cat["price_night"] . "€ / night" : "") ?></option>
 <?php }
 }

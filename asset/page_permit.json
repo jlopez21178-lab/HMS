@@ -5,6 +5,8 @@
   "403.php": -1,
   "404.php": -1,
   "room_availability.php": -1,
+  "room_availability_list.php": -1,
+  "room_reservation.php": -1,
   "room_delete.php": 60,
   "room_add.php": 60,
   "room_img_modify.php": 60,

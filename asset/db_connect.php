@@ -26,13 +26,12 @@ DROP TABLE IF EXISTS `004_hotel`;
 function get_connection(): mysqli
 {
 
-  // $localhost = false;
   $localhost = true;
 
   $conn = mysqli_init();
 
 
-  if ($localhost) {
+  if (isset($localhost)) {
     $hostname = "localhost";
     $username = "root";
     $password  = "";

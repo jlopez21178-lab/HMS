@@ -1,6 +1,8 @@
 <?php
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_room.php");
+
+$room = get_room($_GET["room_id"]);
 ?>
 
 <div class="<?= $form_container ?>">

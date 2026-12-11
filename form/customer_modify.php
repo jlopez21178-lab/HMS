@@ -12,7 +12,9 @@ $document = $_POST["document"] ?? $customer["document"] ?? "";
 $identity_number = $_POST["identity_number"] ?? $customer["identity_number"] ?? "";
 $birthdate = $_POST["birthdate"] ?? $customer["birthdate"] ?? "";
 $expire_date = $_POST["expire_date"] ?? $customer["expire_date"] ?? "";
+$customer_id = $customer["customer_id"];
 
+require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/customer_update.php");
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/customer_file.php");
 ?>
 

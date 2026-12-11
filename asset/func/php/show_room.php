@@ -10,7 +10,7 @@ function show_room($room)
     <div class=" p-3 w-full flex flex-col justify-around">
       <h1><b>City: <?= $room["city"] ?></b> - <?= $room["price_night"] ?>€ / night</h1>
       <p>Category: <?= $room["category_name"] ?></p>
-      <button class="cursor-pointer bg-purple-500 rounded-lg">Reserve</button>
+      <a href="<?= "/student004/hotel/form/room_reservation.php?category_id=$room[category_id]&hotel_id=$room[hotel_id]" ?>" class="cursor-pointer bg-purple-500 text-center rounded-lg">Reserve</a>
     </div>
   </div>
 <?php } ?>

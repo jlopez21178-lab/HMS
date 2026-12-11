@@ -10,7 +10,7 @@ function display_reservation_invoices(int $reservation_id)
 {
   // devuelve un array con un array dentro, cojemos solo el primero que es el unico que importa
   $reservation = get_reservation($reservation_id)[0];
-  $category = get_category(category: $reservation["category_given"])[0];
+  $category = get_category(category_id: $reservation["category_given"])[0];
 
   // $extras = get_reservation($reservation["reservation_id"], ["extras"])[0];
   $extras = get_reservation_extras($reservation["reservation_id"])[0];

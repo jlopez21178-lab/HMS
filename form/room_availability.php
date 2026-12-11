@@ -6,16 +6,17 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_hot
 $initial_date = new DateTime();
 $initial_date->modify("+4 days");
 
-if (!isset($_COOKIE["date_in"])) setcookie("date_in", $initial_date->format("Y-m-d"), time() + 60 * 60 * 24 * 4, "/");
-
-if ($_COOKIE["date_in"] < $initial_date) $_COOKIE["date_in"] = $initial_date->format("Y-m-d");
+if (!isset($_COOKIE["date_in"])) {
+  setcookie("date_in", $initial_date->format("Y-m-d"), time() + 60 * 60 * 24 * 4, "/");
+}
+if ($_COOKIE["date_in"] > $initial_date) $_COOKIE["date_in"] = $initial_date->format("Y-m-d");
 
 if (!isset($_COOKIE["date_out"])) setcookie("date_out", $initial_date->modify("+4 days")->format("Y-m-d"), time() + 60 * 60 * 24 * 4, "/");
 
-if ($_COOKIE["date_out"] < $initial_date) $_COOKIE["date_out"] = $initial_date->modify("+4 days")->format("Y-m-d");
+if ($_COOKIE["date_out"] > $initial_date) $_COOKIE["date_out"] = $initial_date->modify("+4 days")->format("Y-m-d");
 ?>
 <section class="landscape grow flex justify-center p-20">
-  <form action="/student004/hotel/db/room_availability.php" method="get" class="<?= $cus_form ?> ">
+  <form action="/student004/hotel/form/room_availability_list.php" method="get" class="<?= $cus_form ?> ">
     <label class="flex justify-center ">
       <p class="pr-5">Entrada al hotel: </p>
       <input type="date" name="date_in" id="date_in" min="<?= date("Y-m-d") ?>" value="<?= $_COOKIE["date_in"] ?>" required />

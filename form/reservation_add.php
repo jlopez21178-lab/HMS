@@ -42,7 +42,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_cat
         <p>Category charged:</p>
         <select name="category_charged" id="category-charged">
           <option>Select category</option>
-          <?php foreach ($category as $cat) { ?>
+          <?php foreach (get_category() as $cat) { ?>
             <option <?= ($cat["category_id"] == ($_POST["category_id"] ?? 0)) ? "selected" : "" ?> value="<?= $cat["category_id"] ?>"> <?= ($cat["category_code"] . " - " . $cat["price_night"] . "€ / night") ?></option>
           <?php }; ?>
         </select>
@@ -139,7 +139,6 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_cat
   createBtn.style.display = "none";
 
   form.addEventListener("change", () => {
-
     if (form.elements.date_in.value && form.elements.date_out.value) {
       setCategoryGiven();
       categorySection.style.display = "flex";

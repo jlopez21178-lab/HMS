@@ -2,6 +2,19 @@
 
 This is the official documentation for the webpage of Aurelia Grand Hotel
 
+## Requirment
+    Database:
+        MariaDB:    11.4.9         
+        Apache:     2.4 
+
+    Project:
+        PHP:        8.3.28
+        
+    Documentation:
+        Python:     3.14.7     
+        Pip:        26.2.1
+        MkDocs:     1.6.1
+
 ## Project layout
 
     index.php               # Home page.
