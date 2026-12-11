@@ -25,6 +25,7 @@ This is the official documentation for the webpage of Aurelia Grand Hotel
         log/                
             user_entry.txt  # Log with all entrys to the web
             extras_history/ # Dir with a record of all json with the prices including the current one
+                ...
         img/
             room/
                 default.jpg # Img shown in case of error
