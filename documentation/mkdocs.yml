@@ -3,9 +3,7 @@ nav:
   - Installation: installation.md
   - Guide: guide.md
   - Developer:
-    - Functions:
-      - PHP: function.md
-      - Getter: getter.md
+    - Functions: functions.md
 theme:
   name: readthedocs
   color_mode: dark

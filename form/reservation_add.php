@@ -1,6 +1,6 @@
 <?php
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
 
 /** @var array $category */
 ?>
@@ -88,7 +88,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_cat
   })
 
   async function loadCustomerList(searchInfo) {
-    const url = "/student004/hotel/func/getter/search_customer.php";
+    const url = "/student004/hotel/func/php/search_customer.php";
 
     const info = {
       customer_info: searchInfo

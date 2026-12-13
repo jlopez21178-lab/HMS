@@ -1,8 +1,7 @@
 <?php
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_hotel.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
-
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
 ?>
 
 <div class="grow p-5">

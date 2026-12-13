@@ -1,8 +1,8 @@
 <?php
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/reservation_list.php");
-include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_reservation_list.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
+include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
 
 /** @var array $category */
 /** @var array $reservation */
@@ -89,7 +89,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_cat
     <tbody>
       <?php if (count($reservation) > 0) {
         foreach ($reservation as $res)
-          show_reservation_list($res);
+          display_reservation_list($res);
       } else { ?>
         <tr>
           <td rowspan='5' colspan='10'>No reservation founded</td>
@@ -110,4 +110,4 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_cat
   });
 </script>
 
-<!-- <?php require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/footer.php"); ?> -->
+<!-- <?php require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/footer.php"); ?> -->

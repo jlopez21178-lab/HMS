@@ -1,7 +1,7 @@
 <?php
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_hotel.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
 ?>
 
 <div class="<?= $form_container ?>">
@@ -21,7 +21,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_cat
         <p>Hotel:</p>
         <select name="hotel_id" id="city" class="grow" required>
           <option>Select a hotel</option>
-          <?= show_hotel_list(get_hotel()); ?>
+          <?= display_hotel_list(get_hotel()); ?>
         </select>
       </label>
     </section>

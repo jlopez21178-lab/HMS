@@ -24,15 +24,15 @@ function check_nav_list($list)
 <aside class="<?= $menu ?>">
   <details>
     <summary>Rooms</summary>
-    <?= check_nav_list($room_nav); ?>
+    <?php check_nav_list($room_nav); ?>
   </details>
   <details>
     <summary>Customers</summary>
-    <?= check_nav_list($client_nav); ?>
+    <?php check_nav_list($client_nav); ?>
   </details>
   <details>
     <summary>Reservations</summary>
-    <?= check_nav_list($reservation_nav); ?>
+    <?php check_nav_list($reservation_nav); ?>
   </details>
   <?php if ($_SESSION["user_role_level"] >= 999) { ?>
     <details>

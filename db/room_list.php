@@ -1,6 +1,6 @@
 <?php
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/db_connect.php");
- require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_room_list.php");
+ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
 
 $conn = get_connection();
 
@@ -38,7 +38,7 @@ mysqli_close($conn);
 // Si hay resultados el array $rooms sera mayor a 0, 
 if (count($rooms) > 0) {
   foreach ($rooms as $room) {
-    show_room_list($room);
+    display_room_list($room);
   }
 } else {
   echo "No se han encontrado resultados";

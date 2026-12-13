@@ -1,9 +1,9 @@
-<?php require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php"); ?>
+<?php require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php"); ?>
 
 <div class="grow">
   <?php
   include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/customer_add.php");
-  require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/customer_file.php");
+  require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/customer_file.php");
   ?>
 </div>
 

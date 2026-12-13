@@ -1,6 +1,6 @@
 <?php
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_room.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
 
 $room = get_room($_GET["room_id"]);
 ?>
@@ -30,7 +30,7 @@ $room = get_room($_GET["room_id"]);
       <label>
         <p>Category:</p>
         <select name="category_id">
-          <?php require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
+          <?php require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
           foreach (get_category() as $cat) { ?>
             <option value="<?= $cat["category_id"] ?>" <?= ($cat["category_code"] == $room["category_code"] ? "selected" : "") ?>><?= $cat["category_code"] ?></option>
           <?php } ?>
@@ -55,4 +55,4 @@ $room = get_room($_GET["room_id"]);
   })
 </script>
 
-<?php require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/footer.php"); ?>
+<?php require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/footer.php"); ?>

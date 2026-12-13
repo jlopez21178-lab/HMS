@@ -1,6 +1,6 @@
 <?php
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_customer.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
 
 $customer = get_customer($_GET["customer_id"])[0];
 
@@ -14,8 +14,8 @@ $birthdate = $_POST["birthdate"] ?? $customer["birthdate"] ?? "";
 $expire_date = $_POST["expire_date"] ?? $customer["expire_date"] ?? "";
 $customer_id = $customer["customer_id"];
 
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/customer_update.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/customer_file.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/customer_update.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/customer_file.php");
 ?>
 
 <script>

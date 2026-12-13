@@ -1,6 +1,6 @@
 <?php
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/db_connect.php");
- require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_customer_list.php");
+ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
 
 $conn = get_connection();
 
@@ -26,5 +26,5 @@ $customer = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 mysqli_close($conn);
 
 foreach ($customer as $cus) {
-  show_customer_list($cus);
+  display_customer_list($cus);
 }

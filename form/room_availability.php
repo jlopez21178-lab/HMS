@@ -1,6 +1,7 @@
 <?php
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_hotel.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
 
 
 $initial_date = new DateTime();
@@ -31,7 +32,7 @@ if ($_COOKIE["date_out"] > $initial_date) $_COOKIE["date_out"] = $initial_date->
       <p>Hotel:</p>
       <select name="hotel_id" class="[&>option]:bg-black">
         <option value="-1">Select hotel or view all hotels</option>
-        <?= show_hotel_list(get_hotel()) ?>
+        <?php display_hotel_list(get_hotel()) ?>
       </select>
     </label>
     <input type="submit" value="Reservar" class="<?= $cus_action_button ?>">
@@ -39,4 +40,4 @@ if ($_COOKIE["date_out"] > $initial_date) $_COOKIE["date_out"] = $initial_date->
 </section>
 
 <?php
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/footer.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/footer.php");

@@ -1,12 +1,9 @@
 <?php
-require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
-include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_reservation.php");
-include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_category.php");
-include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/getter/get_available_room.php");
-include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extras_list.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
+include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
+include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
 ?>
 <div class="grow">
-
   <?php include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/reservation_update.php");
 
   /** @var array $category */
@@ -109,7 +106,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
               <h3 class="text-center"><b>Price</b></h3>
             </div>
             <div id="extrasList" class="divide-y-1 divide-purple-400/50">
-              <?php show_extras_list($reservation["reservation_id"], $days); ?>
+              <?php display_extras_list($reservation["reservation_id"], $days); ?>
             </div>
           </article>
           <article>
@@ -147,7 +144,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_extra
   })
 
   async function loadCustomerList(searchInfo) {
-    const url = "/student004/hotel/func/getter/search_customer.php";
+    const url = "/student004/hotel/func/php/search_customer.php";
 
     const info = {
       customer_info: searchInfo

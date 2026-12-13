@@ -65,5 +65,5 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
     <?php
     if ($_SESSION["user_role"] != "guest" && $_SESSION["user_role"] != "customer") {
       require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/role_check.php");
-      require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/bo_menu.php");
+      require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/bo_menu.php");
     }

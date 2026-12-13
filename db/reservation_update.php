@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $stmt->bind_param("iii", $customer_id, $room_id, $reservation_id);
             $executed = $stmt->execute();
-            $affected_rows = $stmt->affected_rows;
+            $affected_rows += $stmt->affected_rows;
             if (isset($_POST["save_exit"])) move_to($form_path . "/reservation_list.php");
         }
 

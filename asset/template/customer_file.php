@@ -1,4 +1,4 @@
-<?php include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/show_countries_list.php"); ?>
+<?php include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php"); ?>
 <div class="<?= $form_container ?>">
   <form id="form" class=" <?= $form ?>" method="post">
     <h1 class="text-3xl">Customer file</h1>
@@ -30,7 +30,7 @@
           <p>Nationality:</p>
           <select id="nationality" name="nationality">
             <option value="-1">Select a nationality</option>
-            <?= display_countries_list($nationality) ?>
+            <?php display_countries_list($nationality) ?>
           </select>
         </label>
         <?php if (isset($error["nationality"])) { ?> <div class="<?= $error_text ?>"><?= $error["nationality"]  ?></div> <?php } ?>
