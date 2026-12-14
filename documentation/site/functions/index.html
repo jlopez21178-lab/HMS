@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Functions - Aurelia Grand Hotel</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Functions";
+        var mkdocs_page_input_path = "functions.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Aurelia Grand Hotel
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../guide/">Guide</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Developer</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Functions</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#work-still-in-progress">Work still in progress...</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#getters">Getters</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#get_reservationintstr-reservation_id-array-columns">get_reservation(int|str reservation_id, array columns)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#get_reservation_extrasint-reservation_id-deprecated">get_reservation_extras(int reservation_id) -&gt; !!DEPRECATED!!</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#get_roomint-room_id">get_room(int room_id)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#get_available_roomint-category_id-string-date_in-string-date_out-intstring-room_id">get_available_room(int category_id, string date_in, string date_out, int|string room_id)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#get_categoryint-category_id-array-dates">get_category(int category_id, array dates)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#get_hotel">get_hotel()</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#displayer">Displayer</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Aurelia Grand Hotel</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Developer</li>
+      <li class="breadcrumb-item active">Functions</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="functions">Functions</h1>
+<p>All the files for the functions are inside the PHP folder.</p>
+<p>Path to acces it:  /asset/func/php</p>
+<h2 id="work-still-in-progress">Work still in progress...</h2>
+<h2 id="getters">Getters</h2>
+<p>To use them include the file: getter.php</p>
+<h4 id="get_reservationintstr-reservation_id-array-columns">get_reservation(int|str reservation_id, array columns)</h4>
+<p>returns an array with the information about the reservation</p>
+<pre><code>reservation_id: -&gt; integer|string optional
+  by default null, include it to get a specific reservation
+
+columns: -&gt; array[string] optional
+  by default null, include an array with strings with the names of the column to receive only this
+</code></pre>
+<h4 id="get_reservation_extrasint-reservation_id-deprecated">get_reservation_extras(int reservation_id) -&gt; !!DEPRECATED!!</h4>
+<p>returns all the extras from the specified reservation</p>
+<pre><code>reservation_id: -&gt; integer required
+  id of the reservation
+</code></pre>
+<h4 id="get_roomint-room_id">get_room(int room_id)</h4>
+<p>returns an array with the information of the room, city and category_code</p>
+<pre><code>room_id: -&gt; integer required
+  id of the room selected
+</code></pre>
+<h4 id="get_available_roomint-category_id-string-date_in-string-date_out-intstring-room_id">get_available_room(int category_id, string date_in, string date_out, int|string room_id)</h4>
+<p>returns an array with the room_id and room_number of all available rooms from the hotel the user works between the specified dates</p>
+<pre><code>category_id: -&gt; integer required
+  id of the category for the rooms you want to see available
+
+date_in: -&gt; string required
+  string with the starting date
+
+date_out: -&gt; string required
+  string with the ending date
+
+room_id: -&gt; integer|string required
+  id of the selected room, if not included and you wanted to change the room, the selected room would not appear in the list so you can select it again if you decided no to change it
+</code></pre>
+<h4 id="get_categoryint-category_id-array-dates">get_category(int category_id, array dates)</h4>
+<p>returns an array with the information about category</p>
+<pre><code>category_id: -&gt; integer optional
+  id of the selected category you want to get the information
+
+dates: -&gt; array[string] optional
+  array with the date of start and end to see available categories
+</code></pre>
+<h4 id="get_hotel">get_hotel()</h4>
+<p>returns an array with all the information of all the hotels</p>
+<h2 id="displayer">Displayer</h2>
+<p>To use them include the file: display.php</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../guide/" class="btn btn-neutral float-left" title="Guide"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../guide/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
