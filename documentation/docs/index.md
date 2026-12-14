@@ -8,8 +8,8 @@ This is the official documentation for the webpage of Aurelia Grand Hotel
         Apache:     2.4 
 
     Project:
-        PHP:        8.3.28
-        
+        PHP:        8.5
+                
     Documentation:
         Python:     3.14.7     
         Pip:        26.2.1

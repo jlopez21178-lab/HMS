@@ -1,6 +1,5 @@
-<?php 
+<?php
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/db_connect.php");
-
 
 function get_available_room(int $category_id, string $date_in, string $date_out, int|string $room_id)
 {
@@ -44,7 +43,7 @@ function get_category(int $category_id = null, array $dates = null)
     $type = "ssi";
     $param[] = $dates["date_out"];
     $param[] = $dates["date_in"];
-    $param[] = $_SESSION["user_workeplace"];
+    $param[] = $_POST["hotel_id"] ?? $_SESSION["user_workplace"];
   }
 
   if (isset($category_id)) {
@@ -52,22 +51,21 @@ function get_category(int $category_id = null, array $dates = null)
     $type .= "i";
     $param[] = $category_id;
   }
-
-
+/* SELECT * FROM `004_category` 
+WHERE 1 AND category_id NOT IN (
+    					SELECT category_given 
+					    FROM `004_reservation`
+                        WHERE date_in < '2026-10-11' AND date_out > '2026-12-11' AND hotel_id = 1
+                        GROUP BY category_given
+                        HAVING COUNT(*) < `004_category_count`(category_given, 1)); */
   $stmt = $conn->prepare($sql);
 
   if (!empty($param)) $stmt->bind_param($type, ...$param);
 
   $stmt->execute();
-  $category_id = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+  $category = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
   $conn->close();
-
-  if ($date_inserted) {
-    header("Content-Type: application/json");
-    return json_encode($category_id);
-  }
-
-  return $category_id;
+  return $category;
 }
 
 function get_customer(int $customer_id = null)
@@ -92,10 +90,10 @@ function get_hotel(int $hotel_id = null)
 
   $sql = "SELECT * from `004_hotel`";
 
-  if(isset($hotel_id)) $sql .= " WHERE hotel_id = ?";
+  if (isset($hotel_id)) $sql .= " WHERE hotel_id = ?";
 
   $stmt = $conn->prepare($sql);
-  if(isset($hotel_id)) $stmt->bind_param("i", $hotel_id);
+  if (isset($hotel_id)) $stmt->bind_param("i", $hotel_id);
 
   $stmt->execute();
   $hotel = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -147,7 +145,6 @@ function get_reservation_extras(int|string $reservation_id)
   return $reservation;
 }
 
-
 function get_room(int $room_id)
 {
   $conn = get_connection();
@@ -167,4 +164,3 @@ function get_room(int $room_id)
 
   return $room;
 }
-
