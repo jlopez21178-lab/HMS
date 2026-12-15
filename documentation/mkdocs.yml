@@ -4,6 +4,14 @@ nav:
   - Guide: guide.md
   - Developer:
     - Functions: functions.md
+
 theme:
-  name: readthedocs
-  color_mode: dark
+  name: material
+  palette:
+    scheme: slate
+    primary: purple
+  features:
+    - navigation.instant
+
+plugins:
+  - search

@@ -1,5 +1,5 @@
 <?php
-function display_category_list(array $category_list = null, int|null $category_selected = null, ?bool $show_price = false)
+function display_category_list(array|null $category_list = null, int|null $category_selected = null, bool $show_price = false)
 {
   $category_list = $category_list ??  get_category();
   $category_selected = $category_selected ?: ($_POST["category_id"] ?? null);
@@ -16,7 +16,7 @@ function display_hotel_list(array $hotel)
   <?php }
 }
 
-function display_countries_list($country = null)
+function display_countries_list(string|null $country = null)
 {
   $country = $country ?? $_POST["nationality"] ?? $_GET["nationality"] ?? "";
 

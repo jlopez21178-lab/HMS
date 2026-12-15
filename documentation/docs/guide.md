@@ -1,6 +1,6 @@
-# Work in progress
 
 # Quick guide
+Work in progress...
 
 ### Form
 
@@ -12,18 +12,20 @@
 
   This db file, if it shows feedback to the user, must be included after every other file and beafore the start of the form:
 
-      <?php 
-        require header.php; 
-        // other files to include;
-      ?> 
+```
+  <?php 
+    require header.php; 
+    // other files to include;
+  ?> 
 
-      <div>
-        <?php require db/xxxx.php ;?>
+  <div>
+    <?php require db/xxxx.php ;?>
        
-        <form action="">
-          // content of the form
-        </form>
-      </div>
+    <form action="">
+      // content of the form
+    </form>
+  </div> 
+```
 
   As you can see, the action is left empty since when you will click to submit it will recharge the page.
 
@@ -44,46 +46,50 @@
 
   Ex of a db file:
 
-      <?php 
-        require_once asset/db_connect.php;
+```
+<?php 
+  require_once asset/db_connect.php;
 
-        $error = [];
-        
-        $input_name = $_POST["input_name"] ?? "";
+  $error = [];
+  
+  $input_name = $_POST["input_name"] ?? "";
 
-        if($_SERVER["REQUEST_METHOD"] == "POST"){
+  if($_SERVER["REQUEST_METHOD"] == "POST"){
 
-          // validate for error in inputs
+    // validate for error in inputs
 
-          if(error){
-            $error["input_name"] = // error description
-          }  
+    if(error){
+      $error["input_name"] = // error description
+    }  
 
-          if(empty($error)){
+    if(empty($error)){
 
-            $conn = get_connection();
+      $conn = get_connection();
 
-            //  logic
+      //  logic
 
-            $conn->close();
-          }
-        }
-      ?>
+      $conn->close();
+    }
+  }
+?>
+```
 
 Ex of feedback:
 
-      // ...
+```
+// ...
 
-      $executed = $stmt->execute() // returns true if it was executed
-      $affected_rows = $stmt->affected_rows // returns the number of rows affected by the query
+$executed = $stmt->execute() // returns true if it was executed
+$affected_rows = $stmt->affected_rows // returns the number of rows affected by the query
 
-      $conn->close();
-      
-      if($executed && $affected_rows > 0){ ?>
-        <!-- Positive feedback -->
-      <?php } else { ?> 
-        <!-- Negative feedback -->
-      <?php { 
-        // close any open brackets
-      ?>
+$conn->close();
+
+if($executed && $affected_rows > 0){ ?>
+  <!-- Positive feedback -->
+<?php } else { ?> 
+  <!-- Negative feedback -->
+<?php { 
+  // close any open brackets
+?>
+```
 

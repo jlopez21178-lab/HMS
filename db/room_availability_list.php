@@ -16,10 +16,11 @@ if (empty($error) && $_SERVER["REQUEST_METHOD"] == "GET") {
   $type = "ss";
   $param = [$date_out, $date_in];
   // SQL command
-  $sql = "SELECT hotel.hotel_id, hotel.city, category.category_id, category.category_name, category.price_night FROM 004_room as room
-        inner join 004_hotel as hotel 
+  $sql = "SELECT hotel.hotel_id, hotel.city, category.category_id, category.category_name, category.price_night 
+          FROM `004_room` as room
+        inner join `004_hotel` as hotel 
           on hotel.hotel_id = room.hotel_id
-        inner join 004_category as category 
+        inner join `004_category` as category 
           on category.category_id = room.category_id
         WHERE (`room_id` NOT IN (SELECT room_id 
                                 FROM `004_reservation` AS res 

@@ -2,7 +2,7 @@
 
 This is the official documentation for the webpage of Aurelia Grand Hotel
 
-## Requirment
+## Requirement
     Database:
         MariaDB:    11.4.9         
         Apache:     2.4 

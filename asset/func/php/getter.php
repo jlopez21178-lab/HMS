@@ -9,7 +9,7 @@ function get_available_room(int $category_id, string $date_in, string $date_out,
     "SELECT room.room_id, room.room_number FROM `004_room` AS room 
      WHERE room.room_id NOT IN (SELECT res.room_id
                                 FROM `004_reservation` AS res
-                                WHERE  res.date_in < ? AND res.date_out > ?  AND res.room_id IS NOT null AND res.room_id != ? )
+                                WHERE  res.date_in < ? AND res.date_out > ?  AND res.room_id IS NOT null AND res.room_id != ? AND (res.status = 'ongoing' || res.status = 'pendent') )
       AND room.hotel_id = ? AND room.category_id = ?
     ORDER BY CAST(room.room_number AS unsigned)"
   );
@@ -38,7 +38,7 @@ function get_category(int $category_id = null, array $dates = null)
 					                          FROM `004_reservation`
                                     WHERE date_in < ? AND date_out > ? AND hotel_id = ?
                                     GROUP BY category_given
-                                    HAVING COUNT(*) >= `004_category_count`(category_given))';
+                                    HAVING COUNT(*) >= `004_category_count`(category_given, hotel_id))';
 
     $type = "ssi";
     $param[] = $dates["date_out"];
@@ -51,13 +51,6 @@ function get_category(int $category_id = null, array $dates = null)
     $type .= "i";
     $param[] = $category_id;
   }
-/* SELECT * FROM `004_category` 
-WHERE 1 AND category_id NOT IN (
-    					SELECT category_given 
-					    FROM `004_reservation`
-                        WHERE date_in < '2026-10-11' AND date_out > '2026-12-11' AND hotel_id = 1
-                        GROUP BY category_given
-                        HAVING COUNT(*) < `004_category_count`(category_given, 1)); */
   $stmt = $conn->prepare($sql);
 
   if (!empty($param)) $stmt->bind_param($type, ...$param);
@@ -84,7 +77,7 @@ function get_customer(int $customer_id = null)
   return $customer;
 }
 
-function get_hotel(int $hotel_id = null)
+function get_hotel(int|null $hotel_id = null)
 {
   $conn = get_connection();
 
@@ -101,7 +94,7 @@ function get_hotel(int $hotel_id = null)
   return $hotel;
 }
 
-function get_reservation(int|string $reservation_id = null, array $selectors = null)
+function get_reservation(int|null $reservation_id = null, array|null $selectors = null)
 {
   $conn = get_connection();
   $type = "";
@@ -132,7 +125,7 @@ function get_reservation(int|string $reservation_id = null, array $selectors = n
 }
 
 // TODO !!deprecated!!
-function get_reservation_extras(int|string $reservation_id)
+function get_reservation_extras(int $reservation_id)
 {
   $conn = get_connection();
 
