@@ -1,11 +1,11 @@
 <?php
-function display_category_list(int|string|null $category_selected = null, ?bool $show_price = false)
+function display_category_list(array $category_list = null, int|null $category_selected = null, ?bool $show_price = false)
 {
-  $category_id = get_category();
+  $category_list = $category_list ??  get_category();
   $category_selected = $category_selected ?: ($_POST["category_id"] ?? null);
 
-  foreach ($category_id as $cat) { ?>
-    <option value="<?= $cat["category_id"] ?>" <?= (($category_selected) && ($category_selected == $cat["category_id"])) ? "selected" : "" ?>><?= $cat["category_code"] . ($show_price ? " - " . $cat["price_night"] . "€ / night" : "") ?></option>
+  foreach ($category_list as $cat) { ?>
+    <option value="<?= $cat["category_id"] ?>" <?= (($category_selected) && ($category_selected == $cat["category_id"])) ? "selected" : "" ?>><?= $cat["category_code"] . ($show_price ? " - $cat[price_night]€ / night" : "") ?></option>
   <?php }
 }
 

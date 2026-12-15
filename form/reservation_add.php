@@ -1,13 +1,17 @@
 <?php
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
-
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
 /** @var array $category */
-?>
 
+$hotel = get_hotel($_SESSION["user_workplace"])[0];
+?>
 <div class="<?= $form_container ?>">
+  <?php include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/reservation_add.php"); ?>
   <form id="form-create-reservation" class="<?= $form ?>" method="post">
     <h1 class="text-3xl">Create new reservation</h1>
+    <input type="number" name="hotel_id" value="<?= $hotel["hotel_id"] ?>" hidden>
+
     <section id="date-section" class="<?= $section ?>">
       <h1 class="<?= $title ?>">Room information</h1>
       <div class="flex justify-between">
@@ -22,10 +26,7 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/gette
           </label>
         </div>
         <div>
-          <label>
-            <p>Location:</p>
-            <p name="hotel_id"><?= $_SESSION["user_workplace"] ?></p>
-          </label>
+          <p>Location: <?= $hotel["city"] ?></p>
           <p>Work in progress...</p>
           <!-- TODO reservation info, like ubication, type of creation (in reception, phone call...) -->
         </div>
@@ -36,15 +37,19 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/gette
       <label>
         <p>Category given:</p>
         <select name="category_given" id="category-given">
+          <?php
+          if (isset($_POST["see_available_category"]) && !empty($_POST["date_in"] ?? "") && !empty($_POST["date_out"] ?? ""))
+            display_category_list(get_category(dates: ["date_in" => $_POST["date_in"], "date_out" => $_POST["date_out"]]), show_price: true)
+            // print_r(get_category(dates: ["date_in" => $_POST["date_in"], "date_out" => $_POST["date_out"]]));
+          ?>
         </select>
+        <button name="see_available_category" class="rounded-lg border-1 border-purple-500/40 px-2">Search available category</button>
       </label>
       <label>
         <p>Category charged:</p>
         <select name="category_charged" id="category-charged">
           <option>Select category</option>
-          <?php foreach (get_category() as $cat) { ?>
-            <option <?= ($cat["category_id"] == ($_POST["category_id"] ?? 0)) ? "selected" : "" ?> value="<?= $cat["category_id"] ?>"> <?= ($cat["category_code"] . " - " . $cat["price_night"] . "€ / night") ?></option>
-          <?php }; ?>
+          <?php display_category_list(show_price: true) ?>
         </select>
       </label>
     </section>
@@ -64,7 +69,7 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/gette
 
     <div class="<?= $btn_container ?>">
       <button id="cancel-btn" type="button" class="<?= $btn_cancel ?>">Cancel</button>
-      <button type="submit" id="create-btn" class="<?= $btn_accept ?>">Create</button>
+      <button id="create-btn" class="<?= $btn_accept ?>"><?= (isset($_POST["customer_id"]) && !empty($_POST["customer_id"]) && empty($errors)) ? "Create" : "Next" ?> </button>
     </div>
   </form>
 </div>
@@ -124,54 +129,4 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/gette
       console.error(error);
     }
   }
-
-
-  // metodo para ir mostrando el formulario gradualmente
-  // fechas -> categoria -> customer
-  const form = document.getElementById("form-create-reservation")
-  const dateSection = document.getElementById("date-section");
-  const categorySection = document.getElementById("category-section");
-  const customerSection = document.getElementById("customer-information")
-  const createBtn = document.getElementById("create-btn");
-
-  categorySection.style.display = "none";
-  customerSection.style.display = "none";
-  createBtn.style.display = "none";
-
-  form.addEventListener("change", () => {
-    if (form.elements.date_in.value && form.elements.date_out.value) {
-      setCategoryGiven();
-      categorySection.style.display = "flex";
-    }
-    if (form.elements.category_given.value != "Select category" && form.elements.category_charged.value != "Select category") customerSection.style.display = "flex";
-
-    if (form.elements.customer_id.value) createBtn.style.display = "flex";
-  })
-
-  async function setCategoryGiven() {
-
-    const params = new URLSearchParams(new FormData(form));
-    try {
-      const res = await fetch("/student004/hotel/func/getter/get_category.php?" + params.toString());
-
-      if (!res.ok) throw new Error(res.status);
-      const data = await res.json();
-
-      const categoryGiven = document.getElementById("category-given");
-      // resetear las opciones del category_given para que no se solapen si cambian las fechas
-      categoryGiven.innerHTML = "<option>Select category</option>";
-      data.map((cat) => {
-        const option = document.createElement("option")
-        option.value = cat.category_id;
-        option.label = `${cat.category_code} - ${cat.price_night}€ / night`;
-        categoryGiven.append(option);
-      });
-
-    } catch (error) {
-      console.log(error)
-    }
-  }
-
-
-  // categorias y customer estan ocultas de forma predeterminada y el boton de create
 </script>

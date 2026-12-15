@@ -3,7 +3,7 @@
 
 All the files for the functions are inside the PHP folder.
 
-Path to acces it:  /asset/func/php
+Path to acces it:  /asset/func/php/
 
 ## Work still in progress...
 
@@ -56,10 +56,14 @@ To use them include the file: getter.php
     dates: -> array[string] optional
       array with the date of start and end to see available categories
 
-#### get_hotel()
-  returns an array with all the information of all the hotels
+#### get_hotel(int hotel_id)
+  returns an array with all the information of the hotels
 
+    hotel_id: -> integer optional
+      id of a specific hotel to receive only its information
 
 ## Displayer
 
 To use them include the file: display.php
+
+#### display_
