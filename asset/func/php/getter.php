@@ -37,7 +37,7 @@ function get_category(int $category_id = null, array $dates = null)
     $sql .= ' AND category_id NOT IN (SELECT category_given 
 					                          FROM `004_reservation`
                                     WHERE date_in < ? AND date_out > ? AND hotel_id = ?
-                                    GROUP BY category_given
+                                    GROUP BY category_given, hotel_id
                                     HAVING COUNT(*) >= `004_category_count`(category_given, hotel_id))';
 
     $type = "ssi";

@@ -3,15 +3,19 @@ nav:
   - Installation: installation.md
   - Guide: guide.md
   - Developer:
-    - Functions: functions.md
+      - Functions: functions.md
 
 theme:
   name: material
   palette:
     scheme: slate
     primary: purple
+    accent: pink
   features:
     - navigation.instant
 
 plugins:
   - search
+
+markdown_extensions:
+  - attr_list

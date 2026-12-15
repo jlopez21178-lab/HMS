@@ -18,6 +18,7 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/room_availability
     <label>
       <p>Hotel:</p>
       <select name="hotel_id">
+        <option value="-1">Select a hotel</option>
         <?php display_hotel_list(get_hotel()) ?>
       </select>
     </label>
