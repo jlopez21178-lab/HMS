@@ -17,5 +17,4 @@ $category = get_category(category_id: $_GET["category_id"])[0];
     <h3><?= "$category[price_night]€/night" ?></h3>
     <button>Reserve now</button>
   </article>
-
-</section>
+</section> 

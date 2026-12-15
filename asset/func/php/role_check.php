@@ -12,6 +12,6 @@ $page_name = basename($_SERVER["PHP_SELF"]);
 $page_permit_level = $role_list[$page_name] ?? 10;
 
 
-if ($_SESSION["user_role_level"] < $page_permit_level) {
+if ($_SESSION["user_role_level"] < $page_permit_level) 
   move_to("/student004/hotel/asset/template/error/403.php");
-}
+

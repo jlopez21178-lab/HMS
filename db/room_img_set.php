@@ -7,7 +7,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   if ($hotel == -1) $error["hotel_id"] = "You need to select a hotel";
 
   if ($category_id == -1) $error["category_id"] = "You need to select a category";
-  
+
   $img = $_FILES["category_img"];
   if (empty($error) && !empty($img["name"])) {
     $img_origin = $img["tmp_name"];
@@ -17,21 +17,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // print_r(explode("/", $img["type"]));
     // que tanta calidad la imagen tendra al ser comprimida, mas alto mas compresion
     $quality = 75;
-
     $ok = false;
-
+    $image = "";
     switch ($img["type"]) {
       case "image/jpeg":
         $image = imagecreatefromjpeg($img_origin);
-        $ok = imagejpeg($image, $image_dir, $quality);
         break;
       case "image/png":
         $image = imagecreatefrompng($img_origin);
-        $ok = imagepng($image, $image_dir, 7);
         break;
       default:
         $error["image"] = "Image type not suported";
     }
+
+    if (empty($error))
+      $ok = imagejpeg($image, $image_dir, $quality);
 
 ?>
 
