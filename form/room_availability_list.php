@@ -1,14 +1,15 @@
 <?php
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/room_availability_list.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
 
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
-require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
-require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/room_availability_list.php");
 
 /** @var array $rooms */
 ?>
 
 <div class="flex flex-col [&>form>label]:flex [&>form>label]:items-center grow ">
-  <form action="" method="get" class=" flex w-full justify-center">
+  <form action="" method="get" class="search-bar flex w-full justify-center">
     <label>
       <p>Date in: </p> <input type="date" name="date_in" value="<?= $_COOKIE["date_in"] ?>" min="<?= date("Y-m-d") ?>">
     </label>

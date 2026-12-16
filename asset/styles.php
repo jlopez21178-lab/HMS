@@ -51,19 +51,62 @@ $menu = "bg-purple-50 flex flex-col p-5 w-auto sticky top-[100px] h-[calc(100vh-
 
 <!-- CSS -->
 <style>
+  @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;700&display=swap");
+
+  /* ===== Tema oscuro: cambia aquí los colores ===== */
+  :root {
+    color-scheme: dark;
+    --bg: #0f0d14;
+    --surface: #17141f;
+    --raised: #211c2c;
+    --line: #332c45;
+    --text: #ece9f4;
+    --muted: #a59dba;
+    --accent: #7c3aed;
+    --accent-soft: #c4b5fd;
+  }
+
   * {
     box-sizing: border-box;
   }
 
-  input[type="text"],
-  input[type="password"] {
-    outline: 2px solid purple;
-    padding: 4px;
-    border-radius: 10px;
+  body { background: var(--bg) !important; color: var(--text); font-family: "Manrope", system-ui, sans-serif; }
+  .brand, h1 { font-family: "Cormorant Garamond", Georgia, serif; letter-spacing: .01em; }
+  .brand { font-size: 1.6rem; }
+
+  header nav { background: var(--surface) !important; border-bottom: 1px solid var(--accent); box-shadow: 0 8px 24px rgb(0 0 0 / .45) !important; }
+  header select { background: var(--surface) !important; }
+  footer { background: var(--surface) !important; border-top: 1px solid var(--line); }
+
+  aside { background: var(--surface) !important; border-right: 1px solid var(--line); }
+  aside summary, aside > a { cursor: pointer; padding: 8px 10px; border-radius: 8px; }
+  aside details a { padding: 6px 10px 6px 26px; color: var(--muted); border-radius: 8px; }
+  aside summary:hover, aside a:hover { background: var(--raised); color: var(--text); }
+  aside summary::marker { color: var(--accent-soft); }
+
+  input:not([type="submit"], [type="checkbox"]), select, textarea {
+    background: var(--raised); color: var(--text);
+    border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
   }
+  option { background: var(--raised); color: var(--text); }
+  input[type="checkbox"] { accent-color: var(--accent); }
+  input[type="submit"] { background: var(--accent); color: #fff; border-radius: 10px; cursor: pointer; }
+  input[type="submit"]:hover { background: #6d28d9; }
+  :focus-visible { outline: 2px solid var(--accent-soft) !important; outline-offset: 2px; }
+
+  table { background: var(--surface); }
+  thead th { background: var(--raised); color: var(--muted); padding: 10px; font-weight: 500; }
+  tbody td { border-color: var(--line) !important; }
+
+  .search-bar { flex-wrap: wrap; align-items: end; gap: 16px; padding: 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .search-bar label { gap: 8px; }
+  .hero-form { align-self: center; align-items: stretch; width: min(100%, 24rem); gap: 1.25rem; padding: 2rem; background: rgb(23 20 31 / .85); border-color: var(--line); }
+  .hero-form label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
+  .hero-form input[type="submit"] { width: 100%; }
 
   .landscape {
-    background: url("/student004/hotel/asset/img/hotel-landscape.jpg");
+    background: linear-gradient(rgb(15 13 20 / .25), rgb(15 13 20 / .75)),
+      url("/student004/hotel/asset/img/hotel-landscape.jpg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;

@@ -41,9 +41,8 @@ function display_customer_list(array $customer)
     <td><a href="<?= $form_path . "/customer_modify.php?customer_id=" . $customer["customer_id"] ?>">Modify</a></td>
   </tr>
 
-  <?php }
-
-
+  <?php 
+}
 
 function display_extras_list(int $reservation_id, int $days)
 {
@@ -101,14 +100,14 @@ function display_reservation_list(array $reservation)
   // calcular total dias
   $date_in = new DateTime($reservation["date_in"]);
   $date_out = new DateTime($reservation["date_out"]);
-  $days = $date_in->diff($date_out)->d;
+  $days = $date_in->diff($date_out)->days;
 
-  $statusStyle = "rounded-lg ";
+  $statusStyle = "rounded-full px-3 text-sm w-fit mx-auto mt-1 ";
   $statusStyle .= match ($reservation["status"]) {
-    'pendent' => "bg-slate-800/50",
-    'ongoing' => "bg-green-300/70",
-    'finished' => "bg-olive-500/30",
-    'eliminated' => "bg-red-500/30"
+    'pendent' => "bg-slate-500/25 text-slate-200",
+    'ongoing' => "bg-green-500/15 text-green-300",
+    'finished' => "bg-violet-500/20 text-violet-200",
+    'eliminated' => "bg-red-500/15 text-red-300"
   };
   ?>
 
@@ -160,14 +159,14 @@ function display_room(array $room)
   $room_default =  "this.onerror=null; this.src='/student004/hotel/asset/img/room/default.jpg'";
   $room_img = "/student004/hotel/asset/img/room/hotel-" . $room["hotel_id"] . "-category-" . $room["category_id"];
 ?>
-  <div class="rounded-lg   bg-purple-500/10 backdrop-blur-lg relative">
-    <img class="rounded-lg max-h-[400px] aspect-3/2 w-[70vw]" src="<?= $room_img ?>"
-      onerror=" <?= $room_default ?>">
-    <div class=" p-3 w-[30%] flex flex-col justify-around absolute top-0 right-0 h-full bg-purple-500/50 rounded-r-lg backdrop-blur-sm">
-      <h1><b>City: <?= $room["city"] ?></b></h1>
-      <p><?= $room["price_night"] ?>€ / night</p>
-      <p>Category: <?= $room["category_name"] ?></p>
-      <a href="<?= "/student004/hotel/form/room_reservation.php?category_id=$room[category_id]&hotel_id=$room[hotel_id]" ?>" class="cursor-pointer bg-purple-500 text-center rounded-lg">Reserve</a>
+  <article class="w-full max-w-5xl grid md:grid-cols-[2fr_1fr] overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
+    <img class="w-full h-full aspect-3/2 object-cover" src="<?= $room_img ?>" alt="Room in <?= $room["city"] ?>"
+      onerror="<?= $room_default ?>">
+    <div class="flex flex-col gap-3 p-6">
+      <h1 class="text-3xl"><?= $room["city"] ?></h1>
+      <p class="text-[var(--muted)]">Category: <?= $room["category_name"] ?></p>
+      <p class="mt-auto"><span class="text-3xl font-bold text-[var(--accent-soft)]"><?= $room["price_night"] ?>€</span> / night</p>
+      <a href="<?= "/student004/hotel/form/room_reservation.php?category_id=$room[category_id]&hotel_id=$room[hotel_id]" ?>" class="rounded-lg bg-[var(--accent)] py-3 text-center text-white hover:brightness-110">Reserve</a>
     </div>
-  </div>
+  </article>
 <?php }

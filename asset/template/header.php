@@ -11,9 +11,10 @@ if (isset($_POST["lenguage"])) {
   setcookie("lang", $_POST["lenguage"], time() + (7 * 86400), '/');
   header("Location: " . $_SERVER["REQUEST_URI"]);
 }
-$selected_lenguage = $_COOKIE["lang"] ?? $lenguages[0];
 
+$selected_lenguage = $_COOKIE["lang"] ?? $lenguages[0];
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
+
 ?>
 
 
@@ -35,7 +36,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
 <body class="bg-purple-100 flex flex-col min-h-screen">
   <header class="sticky top-0 z-30">
     <nav class="bg-black flex justify-between items-center p-5  shadow-lg shadow-purple-400 z-3">
-      <div class="flex">
+      <div class="flex items-center gap-3">
         <img src="/student004/hotel/asset/img/aurelia-grand-hotel-logo.svg" type="image/svg" alt="logo web" class="max-w-15 text-shadow-purple-300 text-shadow-lg" />
         <form action="" method="POST">
           <select name="lenguage" id="lenguage" class="text-white bg-black" onchange="this.form.submit()">
@@ -45,7 +46,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
           </select>
         </form>
       </div>
-      <a href="<?= $homePath ?>" class="text-white">Aurelia Grand Hotel</a>
+      <a href="<?= $homePath ?>" class="brand text-white">Aurelia Grand Hotel</a>
       <?php if ($_SESSION["user_role"] == "guest" || $_SESSION["user_role"] == "customer") { ?>
         <div class="text-white ">
           <a href="/student004/hotel/form/login.php" class="cursor-pointer rounded-lg ring-1 p-2 ring-purple-600 hover:ring-purple-500">Log In</a>

@@ -15,6 +15,6 @@ $category = get_category(category_id: $_GET["category_id"])[0];
     <h2><?= ucfirst($hotel["city"]) . " - " . ucfirst($category["category_name"]) ?></h2>
     <h3><?= "$category[price_night]€/night" ?></h3>
     <button>Reserve now</button>
+    <?php if (isset($error["user_id"])) { ?> <p class="<?= $error_text ?>"> <?= $error["user_id"] ?></p> <?php } ?>
   </form>
-
 </section>

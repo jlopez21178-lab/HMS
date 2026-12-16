@@ -19,14 +19,14 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/gette
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
 ?>
 <section class="landscape grow flex justify-center p-20">
-  <form action="/student004/hotel/form/room_availability_list.php" method="get" class="<?= $cus_form ?> ">
-    <label class="flex justify-center ">
-      <p class="pr-5">Entrada al hotel: </p>
+  <form action="/student004/hotel/form/room_availability_list.php" method="get" class="<?= $cus_form ?> hero-form">
+    <label >
+      <p>Entrada al hotel: </p>
       <input type="date" name="date_in" id="date_in" min="<?= date("Y-m-d") ?>" value="<?= $date_in ?>" required />
     </label>
 
-    <label class="flex justify-center">
-      <p class="pr-5">Salida del hotel:</p>
+    <label >
+      <p>Salida del hotel:</p>
       <input type="date" name="date_out" id="date_out" min="<?= date("Y-m-d") ?>" value="<?= $date_out ?>" required />
     </label>
 

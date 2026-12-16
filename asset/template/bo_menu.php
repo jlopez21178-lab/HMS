@@ -11,8 +11,10 @@ function check_nav_list(array $list)
   foreach ($list as $file => $name) {
     $page_permit_level = $role_list[$file] ?? 10;
 
-    if ($_SESSION["user_role_level"] >= $page_permit_level) ?> <a href="<?= $form_path . "/" . $file ?>"> <?= $name ?></a>
+    if ($_SESSION["user_role_level"] >= $page_permit_level) { ?>
+      <a href="<?= $form_path . "/" . $file ?>"> <?= $name ?></a>
 <?php }
+  }
 }
 ?>
 
@@ -37,7 +39,7 @@ function check_nav_list(array $list)
     </details>
     <details>
       <summary>Stats</summary>
-      <p>Coming soon...</p>
+      <a>Coming soon...</a>
     </details>
     <a href="/student004/hotel/documentation/site/">Documentation</a>
   <?php } ?>
