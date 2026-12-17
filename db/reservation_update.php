@@ -25,11 +25,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $modified = $_POST["reservation_modified"];
 
         if (isset($modified["reservation_info"])) {
-
-            $stmt = $conn->prepare("UPDATE `004_reservation`
-                        SET customer_id = ?, 
-                            room_id = ?
-                        WHERE reservation_id = ?");
+            $stmt = $conn->prepare(
+                "UPDATE `004_reservation`
+                 SET customer_id = ?, 
+                     room_id = ?
+                 WHERE reservation_id = ?"
+            );
 
             $stmt->bind_param("iii", $customer_id, $room_id, $reservation_id);
             $executed = $stmt->execute();
@@ -38,6 +39,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         if (isset($modified["extras_info"])) {
+
+            echo "entrado en extras";
             $file = $_FILES["extras_json"];
             $json_added = !empty($file["tmp_name"]);
 

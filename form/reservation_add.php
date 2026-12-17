@@ -40,7 +40,6 @@ $hotel = get_hotel($_SESSION["user_workplace"])[0];
           <?php
           if (isset($_POST["see_available_category"]) && !empty($_POST["date_in"] ?? "") && !empty($_POST["date_out"] ?? ""))
             display_category_list(get_category(dates: ["date_in" => $_POST["date_in"], "date_out" => $_POST["date_out"]]), show_price: true)
-            // print_r(get_category(dates: ["date_in" => $_POST["date_in"], "date_out" => $_POST["date_out"]]));
           ?>
         </select>
         <button name="see_available_category" class="rounded-lg border-1 border-purple-500/40 px-2">Search available category</button>

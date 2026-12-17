@@ -1,4 +1,5 @@
 <?php
+include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
 session_start();
 // iniciar el rol del usuario a guest si no esta inciado
 if (!isset($_SESSION["user_role"])) $_SESSION["user_role"] = "guest";
@@ -13,10 +14,8 @@ if (isset($_POST["lenguage"])) {
 }
 
 $selected_lenguage = $_COOKIE["lang"] ?? $lenguages[0];
-include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
 
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">

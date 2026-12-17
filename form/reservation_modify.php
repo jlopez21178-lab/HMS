@@ -7,7 +7,6 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.ph
   <?php include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/reservation_update.php");
 
   /** @var array $category */
-  /** @var array $reservation */
   /** @var array $error */
   /** @var array $room_id */
   $reservation = get_reservation($_GET["reservation_id"])[0];
@@ -17,7 +16,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.ph
   ?>
   <div class="<?= $form_container ?>">
     <form id="form" class="<?= $form ?> " method="post" action="" enctype="multipart/form-data">
-      <input type="text" name="reservation_id" value="<?= $reservation_id ?>" hidden>
+      <input type="text" name="reservation_id" value="<?= $reservation["reservation_id"] ?>" hidden>
       <input type="checkbox" id="reservationModified" name="reservation_modified[reservation_info]" hidden>
       <input type="checkbox" id="extrasModified" name="reservation_modified[extras_info]" hidden>
 
@@ -52,14 +51,14 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.ph
         <label>
           <p>Category given:</p>
           <select name="category_given" id="category-given" disabled>
-            <?= display_category_list($reservation["category_given"], true) ?>
+            <?= display_category_list(category_selected: $reservation["category_given"], show_price: true) ?>
           </select>
         </label>
         <label>
           <p>Category charged:</p>
           <select name="category_charged" id="category-charged" disabled>
             <option>Select category</option>
-            <?php display_category_list($reservation["category_charged"], true) ?>
+            <?php display_category_list(category_selected: $reservation["category_charged"], show_price: true) ?>
           </select>
         </label>
 

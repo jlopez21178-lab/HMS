@@ -1,6 +1,8 @@
 <?php
 function display_category_list(array|null $category_list = null, int|null $category_selected = null, bool $show_price = false)
 {
+  require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
+
   $category_list = $category_list ??  get_category();
   $category_selected = $category_selected ?: ($_POST["category_id"] ?? null);
 
@@ -41,7 +43,7 @@ function display_customer_list(array $customer)
     <td><a href="<?= $form_path . "/customer_modify.php?customer_id=" . $customer["customer_id"] ?>">Modify</a></td>
   </tr>
 
-  <?php 
+  <?php
 }
 
 function display_extras_list(int $reservation_id, int $days)
@@ -73,7 +75,7 @@ function display_extras_list(int $reservation_id, int $days)
       <div class="list-extra grid grid-cols-[50%_25%_25%] place-items-start py-5">
         <label class="flex items-center">
           <input type="checkbox" data-exists="<?= $exists ? "true" : "false" ?>" name="<?= "extras_list[$i][service]" ?>" value="<?= "$service/$product" ?>" />
-          <p><?= ucfirst($service) . " - " . ucfirst($product) ?></p>
+          <p><?= ucfirst($service) . " - " . normalize($product) ?></p>
         </label>
 
         <section class="w auto">
@@ -157,8 +159,7 @@ function display_room_list(array $room)
 function display_room(array $room)
 {
   $room_default =  "this.onerror=null; this.src='/student004/hotel/asset/img/room/default.jpg'";
-  $room_img = "/student004/hotel/asset/img/room/hotel-" . $room["hotel_id"] . "-category-" . $room["category_id"];
-?>
+  $room_img = "/student004/hotel/asset/img/room/hotel-" . $room["hotel_id"] . "-category-" . $room["category_id"]; ?>
   <article class="w-full max-w-5xl grid md:grid-cols-[2fr_1fr] overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
     <img class="w-full h-full aspect-3/2 object-cover" src="<?= $room_img ?>" alt="Room in <?= $room["city"] ?>"
       onerror="<?= $room_default ?>">
@@ -169,4 +170,10 @@ function display_room(array $room)
       <a href="<?= "/student004/hotel/form/room_reservation.php?category_id=$room[category_id]&hotel_id=$room[hotel_id]" ?>" class="rounded-lg bg-[var(--accent)] py-3 text-center text-white hover:brightness-110">Reserve</a>
     </div>
   </article>
-<?php }
+<?php
+}
+
+function normalize(string $text)
+{
+  return ucfirst(str_replace("_", " ", $text));
+}

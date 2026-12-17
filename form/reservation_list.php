@@ -2,10 +2,11 @@
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/reservation_list.php");
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
-require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
 
 /** @var array $category */
 /** @var array $reservation */
+/** @var array $category_given */
+
 ?>
 
 
@@ -35,15 +36,17 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/gette
           <label>
             <p>Category given</p>
             <select name="category_given">
-              <option></option>
-              <?= display_category_list($_POST["category_given"]) ?>
+              <option value="-1">Select a category</option>
+              <?php display_category_list(category_selected: $category_given)
+              ?>
             </select>
           </label>
           <label>
             <p>Category charged</p>
             <select name="category_charged">
-              <option></option>
-              <?= display_category_list($_POST["category_charged"]) ?>
+              <option value="-1">Select a category</option>
+              <?php display_category_list(category_selected: $category_charged)
+              ?>
             </select>
           </label>
 
@@ -66,7 +69,7 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/gette
             </label>
           </section>
         </div>
-        <input type="submit" value="Filtrar" class="<?= $btn ?>">
+        <input type="submit" value="Filter" class="<?= $btn ?>">
       </div>
     </div>
   </form>

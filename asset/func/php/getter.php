@@ -23,7 +23,7 @@ function get_available_room(int $category_id, string $date_in, string $date_out,
   return $room;
 }
 
-function get_category(int $category_id = null, array $dates = null)
+function get_category(int|null $category_id = null, array|null $dates = null)
 {
   $conn = get_connection();
 

@@ -1,8 +1,6 @@
 <?php
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/db_connect.php");
 
-$conn = get_connection();
-
 $type = "";
 $param = [];
 $sql = "SELECT *, 
@@ -17,18 +15,23 @@ $sql = "SELECT *,
 
 $date_in = $_POST["date_in"] ?? "";
 $date_out = $_POST["date_out"] ?? "";
+$category_given = $_POST["category_given"] ?? -1;
+$category_charged = $_POST["category_charged"] ?? -1;
+
+$conn = get_connection();
+
 
 switch ($_POST["quick_btn"] ?? "") {
   case "checkin":
-    $sql .= " AND res.status  = 'pendent' AND res.date_in = ?";
+    $sql .= " AND res.status = 'pendent' AND res.date_in = ?";
     $type .= "s";
     $param[] = date("Y-m-d");
     break;
   case "ongoing":
-    $sql .= " AND res.status  = 'ongoing'";
+    $sql .= " AND res.status = 'ongoing'";
     break;
   case "checkout":
-    $sql .= " AND res.status  = 'ongoing' AND res.date_out = ?";
+    $sql .= " AND res.status = 'ongoing' AND res.date_out = ?";
     $type .= "s";
     $param[] = date("Y-m-d");
     break;
@@ -45,13 +48,13 @@ switch ($_POST["quick_btn"] ?? "") {
       $param[] = $date_out;
     }
 
-    if (isset($_POST["category_given"]) && $_POST["category_given"] != "") {
+    if ($category_given != -1) {
       $sql .= ' AND res.category_given = ?';
       $type .= "i";
-      $param[] = $_POST["category_given"] . '"';
+      $param[] = $_POST["category_given"];
     }
 
-    if (isset($_POST["category_charged"]) && $_POST["category_charged"] != "") {
+    if ($category_charged != -1) {
       $sql .= ' AND res.category_charged = ?';
       $type .= "i";
       $param[] =  $_POST["category_charged"];
@@ -80,4 +83,4 @@ if (!empty($param)) $stmt->bind_param($type, ...$param);
 
 $stmt->execute();
 $reservation = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-mysqli_close($conn);
+$conn->close();
