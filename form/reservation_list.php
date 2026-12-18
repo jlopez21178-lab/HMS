@@ -52,7 +52,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.ph
 
           <section class="flex flex-col">
             <label>
-              <input type="checkbox" name="status[]" value="pendent" <?= isset($_POST["status"]) && $_POST["status"] == "pendent" ? "checked" : "" ?>>
+              <input type="checkbox" name="status[]" value="pendent" <?= isset($_POST["status"]) && (array_any($_POST["status"], function (string $stat) {return ($stat == "pendent");})) ? "checked" : "" ?>>
               Pendent
             </label>
             <label>

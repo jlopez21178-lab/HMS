@@ -8,11 +8,14 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.ph
 
   /** @var array $category */
   /** @var array $error */
-  /** @var array $room_id */
+  /** @var int $room_id */
   $reservation = get_reservation($_GET["reservation_id"])[0];
+  $hotel = get_hotel($reservation["hotel_id"])[0];
 
   $days = new DateTime($reservation["date_in"]);
   $days = $days->diff(new DateTime($reservation["date_out"]))->d;
+
+
   ?>
   <div class="<?= $form_container ?>">
     <form id="form" class="<?= $form ?> " method="post" action="" enctype="multipart/form-data">
@@ -35,14 +38,16 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.ph
               <input type="date" name="date_out" value="<?= $reservation["date_out"] ?>" disabled>
             </label>
           </div>
-          <div>
-            <label>
-              <p>Location:</p>
-              <p name="hotel_id"><?= $_SESSION["user_workplace"] ?></p>
-            </label>
+          <section>
+            <article>
+              <p>Location: <?= $hotel["city"] ?></p>
+            </article>
+            <article>
+              <p>Created by: Booking</p>
+            </article>
             <p>Work in progress...</p>
             <!-- TODO reservation info, like ubication, type of creation (in reception, phone call...) -->
-          </div>
+          </section>
         </div>
       </section>
 
@@ -51,7 +56,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.ph
         <label>
           <p>Category given:</p>
           <select name="category_given" id="category-given" disabled>
-            <?= display_category_list(category_selected: $reservation["category_given"], show_price: true) ?>
+            <?php display_category_list(category_selected: $reservation["category_given"], show_price: true) ?>
           </select>
         </label>
         <label>
@@ -67,6 +72,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.ph
           <select id="roomSelector" name="room_id" required>
             <option value="-1"></option>
             <?php
+
             $room = get_available_room($reservation["category_given"], $reservation["date_in"], $reservation["date_out"], $room_id);
             foreach ($room as $rm) { ?>
               <option value="<?= $rm["room_id"] ?>" <?= ($rm["room_id"] == ($room_id)) ? "selected" : "" ?>><?= $rm["room_number"] ?></option>

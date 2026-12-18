@@ -9,8 +9,6 @@ $customer_id = $_POST["customer_id"] ??  $reservation["customer_id"] ?? "";
 $room_id = $_POST["room_id"] ?? $reservation["room_id"] ?? -1;
 $reservation_id = $_POST["reservation_id"] ?? $reservation["reservation_id"] ?? "";
 
-
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $conn = get_connection();
     $executed = false;

@@ -60,13 +60,17 @@ switch ($_POST["quick_btn"] ?? "") {
       $param[] =  $_POST["category_charged"];
     }
 
-    // TODO arreglar este desastre
-    // si carga la pagina por primera vez no hay ningun status seleccionado por lo que ponemos de default las reservas en marcha
-    $status = $_POST["status"] ?? ["ongoing"];
-    $sql .= " AND res.status = ?";
-    $type .= "s";
-    // foreach ($status as $stat) $param[] = $stat;
-    $param[] = $status[0];
+    if (isset($_POST["status"])) {
+      $status = $_POST["status"];
+
+      $sql .= " AND (res.status = ?";
+      for ($i = 0; $i < count($status); $i++) {
+        if ($i != 0) $sql .= " OR res.status = ?";
+        $type .= "s";
+        $param[] = $status[$i];
+      }
+      $sql .= ")";
+    }
     break;
 }
 
