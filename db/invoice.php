@@ -26,7 +26,7 @@ function display_reservation_invoices(int $reservation_id)
 
 ?>
   <tr>
-    <td class="text-left"><?= ucfirst($category["category_name"]) ?> room </td>
+    <td class="text-left p-2"><?= ucfirst($category["category_name"]) ?> room </td>
     <td><?= $total_days ?> days</td>
     <td><?= $reservation["price_night"] ?>€/night</td>
     <td><?= $iva * 100 ?>%</td>
@@ -38,14 +38,14 @@ function display_reservation_invoices(int $reservation_id)
   foreach ($extras as $service => $info) {
     $subtotal[] = $info["subtotal"];
   ?>
-    <tr>
-      <td class="text-left" colspan="4"><?= ucfirst($service) ?></td>
+    <tr <?= "service='$service'" ?> class="service">
+      <td class="text-left p-2" colspan="4"><span class="rotate-90 px-1 inline-block ">^</span><?= ucfirst($service) ?></td>
       <td><?= round($info["subtotal"], 2) ?></td>
     </tr>
     <?php
     foreach ($info["info"] as $details) { ?>
-      <tr extra-detail <?= "data-$service" ?>>
-        <td class="text-left"><?= normalize($details["product"]) ?></td>
+      <tr class="service-detail hidden" <?= "data-service='$service'" ?>>
+        <td class="text-left pl-5"><?= normalize($details["product"]) ?></td>
         <td><?= $details["quantity"] ?></td>
         <td><?= $details["unit_price"] ?>€</td>
         <td><?= $iva * 100 ?>%</td>

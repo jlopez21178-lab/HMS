@@ -1,6 +1,6 @@
 <?php
+if(session_status() != "PHP_SESSION_ACTIVE") session_start();
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
-session_start();
 // iniciar el rol del usuario a guest si no esta inciado
 if (!isset($_SESSION["user_role"])) $_SESSION["user_role"] = "guest";
 if (!isset($_SESSION["user_role_level"])) $_SESSION["user_role_level"] = 0;
@@ -36,6 +36,9 @@ $selected_lenguage = $_COOKIE["lang"] ?? $lenguages[0];
   <header class="sticky top-0 z-30">
     <nav class="bg-black flex justify-between items-center p-5  shadow-lg shadow-purple-400 z-3">
       <div class="flex items-center gap-3">
+        <?php if ($_SESSION["user_role"] != "guest" && $_SESSION["user_role"] != "customer") { ?>
+          <button type="button" id="menu-toggle" class="text-white" aria-label="Menu" aria-expanded="false"><i class="ph-thin ph-list text-3xl"></i></button>
+        <?php } ?>
         <img src="/student004/hotel/asset/img/aurelia-grand-hotel-logo.svg" type="image/svg" alt="logo web" class="max-w-15 text-shadow-purple-300 text-shadow-lg" />
         <form action="" method="POST">
           <select name="lenguage" id="lenguage" class="text-white bg-black" onchange="this.form.submit()">
@@ -45,7 +48,7 @@ $selected_lenguage = $_COOKIE["lang"] ?? $lenguages[0];
           </select>
         </form>
       </div>
-      <a href="<?= $homePath ?>" class="brand text-white">Aurelia Grand Hotel</a>
+      <a href="<?= $homePath ?>" class="brand text-white max-sm:order-3 max-sm:w-full max-sm:text-center">Aurelia Grand Hotel</a>
       <?php if ($_SESSION["user_role"] == "guest" || $_SESSION["user_role"] == "customer") { ?>
         <div class="text-white ">
           <a href="/student004/hotel/form/login.php" class="cursor-pointer rounded-lg ring-1 p-2 ring-purple-600 hover:ring-purple-500">Log In</a>

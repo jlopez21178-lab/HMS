@@ -20,18 +20,18 @@ $table_row_head = "divide-x-1 divide-purple-600/30";
 $table_row_data = "border-t-1 border-purple-600/30 hover:bg-purple-600/10 divide-x-1 divide-purple-600/30 [&>td]:p-2";
 
 // Form filtros
-$filter = "flex gap-5 p-5 border-1 border-purple-200 rounded-lg";
+$filter = "flex flex-wrap gap-5 p-5 border-1 border-purple-200 rounded-lg";
 $filter_input = "flex items-center gap-2";
 
 // Form datos
-$form = "[&>article]:mt-5 max-w-[50vw] grow";
+$form = "[&>article]:mt-5 w-full max-w-full md:max-w-[80vw] lg:max-w-[50vw] grow";
 $form_container = "p-5 grow flex  justify-center";
 $title = "border-b-1 border-purple-600/30 text-2xl";
-$section = "flex flex-col gap-10 mt-5 *:justify-between [&_input]:grow [&>*]:gap-10 [&>*]:flex [&>*]:items-center";
+$section = "flex flex-col gap-10 mt-5 *:justify-between [&_input]:grow [&>*]:gap-10 [&>*]:flex [&>*]:items-center max-sm:[&>*]:flex-wrap max-sm:[&>*]:gap-3";
 
 // botones
 $btn = "px-5 py-3 rounded-lg";
-$btn_container = "flex justify-around w-[100%] mt-[30%]";
+$btn_container = "flex flex-wrap gap-3 justify-around w-[100%] mt-[30%]";
 $btn_accept = $btn . " bg-blue-400/30 hover:bg-blue-400/50";
 $btn_cancel = $btn . " bg-red-400/30 hover:bg-red-400/50";
 $btn_delete = "";
@@ -113,6 +113,42 @@ $menu = "bg-purple-50 flex flex-col p-5 w-auto sticky top-[100px] h-[calc(100vh-
   }
 
 
+  /* ===== Responsive ===== */
+  main > * { min-width: 0; }
+  /* img { max-width: 100%; } */
+
+  @media (max-width: 1023.98px) {
+    main table { display: block; max-width: 100%; overflow-x: auto; white-space: nowrap; }
+  }
+
+  @media (max-width: 767.98px) {
+    header nav { flex-wrap: wrap; gap: .5rem 1rem; padding: .75rem 1rem !important; }
+    header nav img { max-width: 1rem; }
+    .brand { font-size: 1.3rem; }
+    #menu-toggle { display: inline-flex !important; }
+
+    aside {
+      position: fixed; top: var(--hdr, 4.5rem); bottom: 0; left: 0; z-index: 25;
+      width: min(80vw, 18rem); height: auto; min-width: 0;
+      transform: translateX(-100%); transition: transform .2s ease;
+    }
+    aside.open { transform: none; box-shadow: 0 0 40px rgb(0 0 0 / .7); }
+
+    .landscape { padding: 1.5rem 1rem; }
+    .hero-form { padding: 1.25rem; }
+    .search-bar { flex-direction: column; align-items: stretch; }
+    .search-bar label { display: flex; flex-direction: column; width: 100%; }
+
+    main form .flex:not(.flex-col) { flex-wrap: wrap; }
+    input, select, textarea { font-size: 16px; max-width: 100%; }
+
+    .list-extra input[type="number"] { width: 100% !important; min-width: 0; }
+    .list-extra section { width: auto !important; }
+  }
+
+  #menu-toggle { display: none; }
+  @media (min-width: 768px) { #menu-toggle { display: none !important; } }
+
   @utility side-menu {
     @apply bg-purple-50 flex flex-col p-5 w-auto sticky top-[100px] h-[calc(100vh-100px)] overflow-y-auto min-w-max [&>details]:mb-3 [&>*>a]:block;
   }
@@ -120,6 +156,23 @@ $menu = "bg-purple-50 flex flex-col p-5 w-auto sticky top-[100px] h-[calc(100vh-
 
 <!-- JS -->
 <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector("header");
+    const menu = document.querySelector("aside");
+    const toggle = document.getElementById("menu-toggle");
+    const setHeaderHeight = () => document.documentElement.style.setProperty("--hdr", header.offsetHeight + "px");
+    setHeaderHeight();
+    window.addEventListener("resize", setHeaderHeight);
+    if (!menu || !toggle) return;
+    const setOpen = (open) => {
+      menu.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open);
+    };
+    toggle.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
+    document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+    document.querySelector("main").addEventListener("click", (e) => !menu.contains(e.target) && setOpen(false));
+  });
+
   function cancelBtn(btn) {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
