@@ -1,5 +1,5 @@
 <?php
-if(session_status() != "PHP_SESSION_ACTIVE") session_start();
+if (session_status() != "PHP_SESSION_ACTIVE") session_start();
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
 // iniciar el rol del usuario a guest si no esta inciado
 if (!isset($_SESSION["user_role"])) $_SESSION["user_role"] = "guest";
@@ -30,6 +30,11 @@ $selected_lenguage = $_COOKIE["lang"] ?? $lenguages[0];
     rel="stylesheet"
     type="text/css"
     href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/thin/style.css" />
+
 </head>
 
 <body class="bg-purple-100 flex flex-col min-h-screen">
@@ -49,15 +54,15 @@ $selected_lenguage = $_COOKIE["lang"] ?? $lenguages[0];
         </form>
       </div>
       <a href="<?= $homePath ?>" class="brand text-white max-sm:order-3 max-sm:w-full max-sm:text-center">Aurelia Grand Hotel</a>
-      <?php if ($_SESSION["user_role"] == "guest" || $_SESSION["user_role"] == "customer") { ?>
-        <div class="text-white ">
-          <a href="/student004/hotel/form/login.php" class="cursor-pointer rounded-lg ring-1 p-2 ring-purple-600 hover:ring-purple-500">Log In</a>
-          <a href="/student004/hotel/form/signup.php" class="cursor-pointer bg-purple-600 p-2 rounded-lg hover:bg-purple-500">Sign up</a>
-        </div>
-      <?php } else { ?>
+      <?php if (isset($_SESSION["user_id"])) { ?>
         <div class="flex gap-2">
           <a href="/student004/hotel/form/account.php" class="text-white flex items-center"><i class="ph-thin ph-user-circle text-white text-2xl"></i>Account - <?= $_SESSION["user_role"] ?></a>
           <a href="/student004/hotel/db/logout.php" class="text-white flex items-center"><i class="ph-thin ph-sign-out text-red-300 text-2xl"></i>Log Out</a>
+        </div>
+      <?php } else { ?>
+        <div class="text-white ">
+          <a href="/student004/hotel/form/login.php" class="cursor-pointer rounded-lg ring-1 p-2 ring-purple-600 hover:ring-purple-500">Log In</a>
+          <a href="/student004/hotel/form/signup.php" class="cursor-pointer bg-purple-600 p-2 rounded-lg hover:bg-purple-500">Sign up</a>
         </div>
       <?php } ?>
     </nav>

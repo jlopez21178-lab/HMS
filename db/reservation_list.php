@@ -17,7 +17,6 @@ $date_in = $_POST["date_in"] ?? "";
 $date_out = $_POST["date_out"] ?? "";
 $category_given = $_POST["category_given"] ?? -1;
 $category_charged = $_POST["category_charged"] ?? -1;
-
 $conn = get_connection();
 
 
@@ -71,6 +70,18 @@ switch ($_POST["quick_btn"] ?? "") {
       }
       $sql .= ")";
     }
+
+    if(isset($_POST["hotel"])){
+      $hotel = $_POST["hotel"];
+      $sql .= " AND (hotel_id = ?";
+
+      for($i = 0; $i < count($hotel); $i++){
+        if($i != 0) $sql .= " OR hotel_id ?";
+        $type .= "i";
+        $param[] = $hotel[$i];
+      }
+      $sql .= ")";
+    }
     break;
 }
 
@@ -88,3 +99,16 @@ if (!empty($param)) $stmt->bind_param($type, ...$param);
 $stmt->execute();
 $reservation = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $conn->close();
+
+function check_selected_status(string $status): string
+{
+if(!isset($_POST["status"])) return "";
+
+  $selected = array_any($_POST["status"], function ($value) use ($status) {
+    return $value == $status;
+  });
+
+  $selected = ($selected || (empty($_POST["status"]) && $status == "ongoing"));
+
+  return $selected ? "checked" : "";
+}

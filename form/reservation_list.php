@@ -2,6 +2,7 @@
 require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/template/header.php");
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/db/reservation_list.php");
 include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.php");
+include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/getter.php");
 
 /** @var array $category */
 /** @var array $reservation */
@@ -52,22 +53,29 @@ include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/display.ph
 
           <section class="flex flex-col">
             <label>
-              <input type="checkbox" name="status[]" value="pendent" <?= isset($_POST["status"]) && (array_any($_POST["status"], function (string $stat) {return ($stat == "pendent");})) ? "checked" : "" ?>>
+              <input type="checkbox" name="status[]" value="pendent" <?= check_selected_status("pendent") ?>>
               Pendent
             </label>
             <label>
-              <input type="checkbox" name="status[]" value="ongoing" <?= !isset($_POST["status"]) || $_POST["status"] == "ongoing" ? "checked" : "" ?>>
+              <input type="checkbox" name="status[]" value="ongoing" <?= check_selected_status("ongoing") ?>>
               Ongoing
             </label>
             <label>
-              <input type="checkbox" name="status[]" value="finished" <?= isset($_POST["status"]) && $_POST["status"] == "finished" ? "checked" : "" ?>>
+              <input type="checkbox" name="status[]" value="finished" <?= check_selected_status("finished") ?>>
               Finished
             </label>
             <label>
-              <input type="checkbox" name="status[]" value="eliminated" <?= isset($_POST["status"]) && $_POST["status"] == "eliminated" ? "checked" : "" ?>>
+              <input type="checkbox" name="status[]" value="eliminated" <?= check_selected_status("eliminated") ?>>
               Eliminated
             </label>
           </section>
+          <label>
+            Hotel
+            <select name="hotel[]">
+              <option value="no_selected">Select a hotel</option>
+              <?php display_hotel_list(get_hotel()) ?>
+            </select>
+          </label>
         </div>
         <input type="submit" value="Filter" class="<?= $btn ?>">
       </div>
