@@ -20,12 +20,12 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/displ
 ?>
 <section class="landscape grow flex justify-center p-20">
   <form action="/student004/hotel/form/room_availability_list.php" method="get" class="<?= $cus_form ?> hero-form">
-    <label >
+    <label>
       <p>Entrada al hotel: </p>
       <input type="date" name="date_in" id="date_in" min="<?= date("Y-m-d") ?>" value="<?= $date_in ?>" required />
     </label>
 
-    <label >
+    <label>
       <p>Salida del hotel:</p>
       <input type="date" name="date_out" id="date_out" min="<?= date("Y-m-d") ?>" value="<?= $date_out ?>" required />
     </label>
@@ -34,7 +34,8 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/displ
       <p>Hotel:</p>
       <select name="hotel_id" class="[&>option]:bg-black">
         <option value="-1">Select hotel or view all hotels</option>
-        <?php display_hotel_list(get_hotel()) ?>
+        <?php  display_hotel_list(get_hotel()) 
+        ?>
       </select>
     </label>
     <input type="submit" value="Reservar" class="<?= $cus_action_button ?>">

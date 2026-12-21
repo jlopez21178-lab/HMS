@@ -58,6 +58,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $created_at
     );
 
-    $stmt->execute();
+    $executed = $stmt->execute();
+    $rows = $stmt->affected_rows;
+
+    if ($executed && $rows > 0) { ?>
+      <div class="<?= $executed_correct ?>">
+        <p>Reservation created succesfully</p>
+      </div>
+    <?php  } else { ?>
+      <div class="<?= $executed_error ?>">
+        <p>An error occurred and the reservation was not created</p>
+      </div>
+<?php }
   }
 }

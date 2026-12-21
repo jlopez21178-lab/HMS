@@ -1,9 +1,9 @@
 <?php
 if (session_status() != "PHP_SESSION_ACTIVE") session_start();
-include($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
 // iniciar el rol del usuario a guest si no esta inciado
 if (!isset($_SESSION["user_role"])) $_SESSION["user_role"] = "guest";
 if (!isset($_SESSION["user_role_level"])) $_SESSION["user_role_level"] = 0;
+
 require($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/func/php/role_check.php");
 
 $lenguages = ["ES", "CAT", "EN", "DE"];
@@ -11,11 +11,13 @@ $lenguages = ["ES", "CAT", "EN", "DE"];
 if (isset($_POST["lenguage"])) {
   setcookie("lang", $_POST["lenguage"], time() + (7 * 86400), '/');
   header("Location: " . $_SERVER["REQUEST_URI"]);
+  exit;
 }
 
 $selected_lenguage = $_COOKIE["lang"] ?? $lenguages[0];
-
+include_once($_SERVER["DOCUMENT_ROOT"] . "/student004/hotel/asset/styles.php");
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -35,10 +37,12 @@ $selected_lenguage = $_COOKIE["lang"] ?? $lenguages[0];
     type="text/css"
     href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/thin/style.css" />
 
+  <link rel="stylesheet" href="/student004/hotel/asset/styles.css">
 </head>
 
 <body class="bg-purple-100 flex flex-col min-h-screen">
   <header class="sticky top-0 z-30">
+
     <nav class="bg-black flex justify-between items-center p-5  shadow-lg shadow-purple-400 z-3">
       <div class="flex items-center gap-3">
         <?php if ($_SESSION["user_role"] != "guest" && $_SESSION["user_role"] != "customer") { ?>

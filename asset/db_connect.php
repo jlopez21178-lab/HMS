@@ -36,7 +36,7 @@ function get_connection(): mysqli
     $username = "root";
     $password  = "";
     $database = "hms";
-    $port = 3306;
+    $port = 3307;
   } else {
     $hostname = "remotehost.es";
     $username = "dwesuser1234";

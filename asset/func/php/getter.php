@@ -61,7 +61,7 @@ function get_category(int|null $category_id = null, array|null $dates = null)
   return $category;
 }
 
-function get_customer(int $customer_id = null)
+function get_customer(int|null $customer_id = null)
 {
   $conn = get_connection();
 
